@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>สมัครสมาชิกใหม่ - ระบบยืมคืนหนังสืออัตโนมัติ</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Thai", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #cbd5e1;
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 28px rgba(15, 23, 42, 0.18);
+    }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    main {
+      padding: 16px;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 17px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0 0 12px;
+      line-height: 1.45;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin: 12px 0 4px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    button,
+    .btn-link {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      width: 100%;
+      margin-top: 14px;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .btn-header {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 10px;
+      font-size: 12px;
+      white-space: nowrap;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .alert {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .alert-ok {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .alert-err {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>สมัครสมาชิกใหม่</h1>
+      <a href="index.html" class="btn-header">กลับหน้าหลัก</a>
+    </header>
+
+    <main>
+      <div id="alertBox" class="alert hidden"></div>
+
+      <div class="card">
+        <h2>การสมัครสมาชิกเพื่อใช้งานระบบ</h2>
+        <p class="muted">กรอกข้อมูลให้ครบทุกช่องและตั้งรหัสผ่านให้ตรงกัน เมื่อสมัครเสร็จจะเข้าสู่หน้า Mainpage ทันที</p>
+
+        <form id="registerForm" novalidate>
+          <label for="regName">ชื่อ-นามสกุล</label>
+          <input type="text" id="regName" placeholder="เช่น กิตติพงศ์ ใจดี" required />
+
+          <label for="regEmail">อีเมล</label>
+          <input type="email" id="regEmail" placeholder="example@mail.com" required />
+
+          <label for="regPhone">เบอร์โทรศัพท์</label>
+          <input type="tel" id="regPhone" placeholder="0812345678" required />
+
+          <label for="regPassword">รหัสผ่าน</label>
+          <input type="password" id="regPassword" placeholder="ตั้งรหัสผ่าน (อย่างน้อย 4 ตัวอักษร)" minlength="4" required />
+
+          <label for="regConfirmPassword">ยืนยันรหัสผ่าน</label>
+          <input type="password" id="regConfirmPassword" placeholder="กรอกรหัสผ่านอีกครั้งให้ตรงกัน" minlength="4" required />
+
+          <button type="submit" class="btn-primary">ยืนยันสมัครสมาชิก</button>
+        </form>
+
+        <a href="1.html" class="btn-link btn-outline">มีบัญชีแล้ว? ไปหน้าเข้าสู่ระบบสมาชิก</a>
+        <a href="index.html" class="btn-link btn-outline">ย้อนกลับไปหน้าหลัก</a>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "auto_library_db_v2";
+      const SESSION_KEY = "auto_library_session_v2";
+
+      function loadDB() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) return JSON.parse(saved);
+        } catch (e) {}
+        return {
+          members: [
+            { id: "M001", name: "สมชาย ใจดี", email: "somchai@mail.com", phone: "0812345678", password: "1234" },
+            { id: "M002", name: "สุดา รักการอ่าน", email: "suda@mail.com", phone: "0898765432", password: "1234" }
+          ],
+          books: [],
+          records: []
+        };
+      }
+
+      function saveDB(db) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+        } catch (e) {}
+      }
+
+      function showAlert(message, isError) {
+        const box = document.getElementById("alertBox");
+        box.textContent = message;
+        box.className = "alert " + (isError ? "alert-err" : "alert-ok");
+      }
+
+      document.getElementById("registerForm").addEventListener("submit", function (event) {
+        event.preventDefault();
+        const name = document.getElementById("regName").value.trim();
+        const email = document.getElementById("regEmail").value.trim().toLowerCase();
+        const phone = document.getElementById("regPhone").value.trim();
+        const password = document.getElementById("regPassword").value.trim();
+        const confirmPassword = document.getElementById("regConfirmPassword").value.trim();
+
+        if (!name || !email || !phone || !password || !confirmPassword) {
+          showAlert("กรุณากรอกข้อมูลให้ครบทุกช่องก่อนสมัครสมาชิก", true);
+          return;
+        }
+
+        if (!email.includes("@") || !email.includes(".")) {
+          showAlert("รูปแบบอีเมลไม่ถูกต้อง", true);
+          return;
+        }
+
+        if (password.length < 4) {
+          showAlert("รหัสผ่านต้องมีอย่างน้อย 4 ตัวอักษร", true);
+          return;
+        }
+
+        if (password !== confirmPassword) {
+          showAlert("รหัสผ่านและยืนยันรหัสผ่านไม่ตรงกัน", true);
+          return;
+        }
+
+        const db = loadDB();
+        if (!Array.isArray(db.members)) db.members = [];
+
+        if (db.members.some(function (m) { return m.email.toLowerCase() === email; })) {
+          showAlert("อีเมลนี้ถูกสมัครใช้งานแล้ว", true);
+          return;
+        }
+
+        const nextNum = String(db.members.length + 1).padStart(3, "0");
+        const newMember = {
+          id: "M" + nextNum,
+          name: name,
+          email: email,
+          phone: phone,
+          password: password
+        };
+
+        db.members.push(newMember);
+        saveDB(db);
+
+        try {
+          localStorage.setItem(
+            SESSION_KEY,
+            JSON.stringify({ role: "member", user: newMember })
+          );
+        } catch (e) {}
+
+        showAlert("สมัครสมาชิกสำเร็จ รหัสสมาชิก " + newMember.id + " กำลังพาไปหน้า Mainpage...");
+        window.location.href = "Mainpage.html";
+      });
+    })();
+  </script>
+</body>
+</html>

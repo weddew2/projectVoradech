@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>หน้าหลักสมาชิก - ระบบยืมคืนหนังสืออัตโนมัติ</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Thai", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #cbd5e1;
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 28px rgba(15, 23, 42, 0.18);
+      position: relative;
+    }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .header-sub {
+      font-size: 12px;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    main {
+      padding: 14px;
+      flex: 1;
+      padding-bottom: 88px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+
+    .card h3 {
+      margin: 0 0 4px;
+      font-size: 14px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .stat-box:hover {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+    }
+
+    .stat-num {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .stat-num.ok {
+      color: var(--success);
+    }
+
+    .stat-num.busy {
+      color: var(--danger);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin: 10px 0 4px;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      width: 100%;
+    }
+
+    .btn-header {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 10px;
+      font-size: 12px;
+      white-space: nowrap;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 12px;
+      margin-top: 8px;
+      width: auto;
+    }
+
+    .btn-stack {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin: 10px 0;
+    }
+
+    .tab-btn {
+      background: #e2e8f0;
+      color: var(--text);
+      font-size: 12px;
+      padding: 9px 6px;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-available {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .badge-borrowed {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .badge-returned {
+      background: #e0f2fe;
+      color: #075985;
+    }
+
+    .item-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+      background: #fff;
+    }
+
+    .row-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px;
+      z-index: 20;
+    }
+
+    .bottom-nav.admin-nav {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .nav-btn {
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      padding: 8px 2px;
+      border-radius: 8px;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .alert {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .alert-ok {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .alert-err {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>ระบบยืมคืนหนังสืออัตโนมัติ</h1>
+        <div class="header-sub" id="userStatusText">กำลังโหลดข้อมูลผู้ใช้...</div>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button type="button" class="btn-header" id="homeHeaderBtn">หน้าหลัก</button>
+        <button type="button" class="btn-header" id="logoutBtn">ออกจากระบบ</button>
+      </div>
+    </header>
+
+    <main>
+      <div id="alertBox" class="alert hidden"></div>
+
+      <section id="homeSection">
+        <div class="card">
+          <h2>หน้าจอหลักของโปรแกรม</h2>
+          <p class="muted" id="welcomeText" style="margin:0;">
+            เข้าสู่ระบบเรียบร้อยแล้ว เลือกเมนูเพื่อดูรายการหนังสือ ยืม-คืน หรือจัดการข้อมูลได้ทันที
+          </p>
+          <div class="stats-grid">
+            <button type="button" class="stat-box" data-filter-books="all">
+              <div class="stat-num" id="statTotalBooks">0</div>
+              <div class="stat-label">หนังสือทั้งหมด</div>
+            </button>
+            <button type="button" class="stat-box" data-filter-books="available">
+              <div class="stat-num ok" id="statAvailableBooks">0</div>
+              <div class="stat-label">หนังสือว่าง</div>
+            </button>
+            <button type="button" class="stat-box" data-filter-books="borrowed">
+              <div class="stat-num busy" id="statBorrowedBooks">0</div>
+              <div class="stat-label">ถูกยืมแล้ว</div>
+            </button>
+          </div>
+          <div class="btn-stack" id="memberQuickActions">
+            <button type="button" class="btn-primary" style="margin-top:0;" data-member-page="books">ดูรายการหนังสือทั้งหมด</button>
+            <button type="button" class="btn-outline" data-member-page="borrow">ยืมหนังสือ</button>
+            <button type="button" class="btn-outline" data-member-page="return">คืนหนังสือ</button>
+            <button type="button" class="btn-outline" data-member-page="history">ประวัติการยืมคืนหนังสือ</button>
+          </div>
+          <div class="btn-stack hidden" id="adminQuickActions">
+            <button type="button" class="btn-primary" style="margin-top:0;" data-admin-page="members">ข้อมูลสมาชิก</button>
+            <button type="button" class="btn-outline" data-admin-page="addBook">เพิ่มรายการหนังสือ</button>
+            <button type="button" class="btn-outline" data-admin-page="borrowed">รายการหนังสือที่ถูกยืม</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="memberSection" class="hidden">
+        <div id="pageBooks" class="card">
+          <h2>รายการหนังสือทั้งหมดจากฐานข้อมูล</h2>
+          <p class="muted" style="margin:0 0 8px;">แสดงสถานะหนังสือว่างสามารถยืมได้ และหนังสือถูกยืมแล้ว</p>
+          <div class="tabs">
+            <button type="button" class="tab-btn active" data-status-filter="all">ทั้งหมด</button>
+            <button type="button" class="tab-btn" data-status-filter="available">หนังสือว่าง</button>
+            <button type="button" class="tab-btn" data-status-filter="borrowed">ถูกยืมแล้ว</button>
+          </div>
+          <input type="text" id="searchBook" placeholder="ค้นหาชื่อหนังสือ รหัส หรือผู้แต่ง..." />
+          <div id="bookList"></div>
+        </div>
+
+        <div id="pageBorrow" class="card hidden">
+          <h2>หน้าจอการยืมหนังสือ</h2>
+          <label for="borrowBookSelect">เลือกหนังสือว่างที่สามารถยืมได้</label>
+          <select id="borrowBookSelect"></select>
+          <label for="borrowDateInput">วันที่ยืม</label>
+          <input type="date" id="borrowDateInput" />
+          <label for="dueDateInput">กำหนดส่งคืน</label>
+          <input type="date" id="dueDateInput" />
+          <button type="button" class="btn-primary" id="submitBorrowBtn">บันทึกการยืมหนังสือ</button>
+        </div>
+
+        <div id="pageReturn" class="card hidden">
+          <h2>หน้าจอการคืนหนังสือ</h2>
