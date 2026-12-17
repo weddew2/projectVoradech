@@ -19,7 +19,7 @@
 
     * {
       box-sizing: border-box;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Thai", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans Thai', sans-serif;
     }
 
     body {
@@ -271,9 +271,9 @@
         <div class="card" id="memberLoginForm">
           <h2>2.2.5 เข้าสู่ระบบของสมาชิก</h2>
           <label for="loginEmail">อีเมล</label>
-          <input type="email" id="loginEmail" placeholder="somchai@mail.com" value="somchai@mail.com" />
+          <input type="email" id="loginEmail" value="somchai@mail.com" />
           <label for="loginPassword">รหัสผ่าน</label>
-          <input type="password" id="loginPassword" placeholder="รหัสผ่าน" value="1234" />
+          <input type="password" id="loginPassword" value="1234" />
           <button type="button" class="btn-primary" onclick="memberLogin()">เข้าสู่ระบบ</button>
           <p class="muted" style="margin-top:8px;">บัญชีตัวอย่าง: somchai@mail.com / 1234</p>
         </div>
@@ -364,3 +364,5 @@
           <div id="adminAllBooks"></div>
         </div>
 
+        <div id="adminBorrowedPage" class="hidden">
+          <div class="card">
