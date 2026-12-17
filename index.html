@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ระบบการยืมคืนหนังสือบนอุปกรณ์เคลื่อนที่</title>
+  <title>ระบบยืมคืนหนังสืออัตโนมัติ</title>
   <style>
     :root {
       --primary: #2563eb;
       --primary-dark: #1d4ed8;
       --success: #16a34a;
       --danger: #dc2626;
+      --warning: #d97706;
       --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
@@ -19,7 +20,7 @@
 
     * {
       box-sizing: border-box;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans Thai', sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Thai", sans-serif;
     }
 
     body {
@@ -33,12 +34,13 @@
 
     .app {
       width: 100%;
-      max-width: 460px;
+      max-width: 480px;
       background: var(--bg);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       box-shadow: 0 0 28px rgba(15, 23, 42, 0.18);
+      position: relative;
     }
 
     header {
@@ -48,9 +50,10 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
     }
 
     header h1 {
@@ -62,12 +65,13 @@
     .header-sub {
       font-size: 12px;
       opacity: 0.9;
+      margin-top: 2px;
     }
 
     main {
       padding: 14px;
       flex: 1;
-      padding-bottom: 84px;
+      padding-bottom: 88px;
     }
 
     .card {
@@ -83,25 +87,68 @@
       font-size: 16px;
     }
 
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+    }
+
     .muted {
       color: var(--muted);
       font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .stat-num.ok {
+      color: var(--success);
+    }
+
+    .stat-num.busy {
+      color: var(--danger);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
     }
 
     label {
       display: block;
       font-size: 13px;
       font-weight: 600;
-      margin: 8px 0 4px;
+      margin: 10px 0 4px;
     }
 
-    input, select {
+    input,
+    select {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
       font-size: 14px;
       background: #fff;
+      color: var(--text);
     }
 
     button {
@@ -111,6 +158,10 @@
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
+    }
+
+    button:active {
+      transform: scale(0.98);
     }
 
     .btn-primary {
@@ -129,15 +180,35 @@
       color: #fff;
     }
 
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
     .btn-outline {
       background: #fff;
       color: var(--text);
       border: 1px solid var(--border);
     }
 
+    .btn-header {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 10px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
     .btn-sm {
       padding: 6px 10px;
       font-size: 12px;
+    }
+
+    .btn-stack {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
     }
 
     .tabs {
@@ -151,7 +222,7 @@
       background: #e2e8f0;
       color: var(--text);
       font-size: 12px;
-      padding: 8px 6px;
+      padding: 9px 6px;
     }
 
     .tab-btn.active {
@@ -161,7 +232,7 @@
 
     .badge {
       display: inline-block;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
@@ -183,7 +254,7 @@
       color: #075985;
     }
 
-    .book-item {
+    .item-card {
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 12px;
@@ -194,31 +265,35 @@
     .row-between {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 8px;
     }
 
     .bottom-nav {
       position: fixed;
       bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
       width: 100%;
-      max-width: 460px;
+      max-width: 480px;
       background: #fff;
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       padding: 6px 4px;
+      z-index: 20;
     }
 
-    .bottom-nav.admin-grid {
-      grid-template-columns: repeat(3, 1fr);
+    .bottom-nav.admin-nav {
+      grid-template-columns: repeat(4, 1fr);
     }
 
     .nav-btn {
       background: transparent;
       color: var(--muted);
-      font-size: 12px;
-      padding: 8px 4px;
+      font-size: 11px;
+      padding: 8px 2px;
+      border-radius: 8px;
     }
 
     .nav-btn.active {
@@ -230,7 +305,8 @@
       padding: 10px 12px;
       border-radius: 8px;
       font-size: 13px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      font-weight: 600;
     }
 
     .alert-ok {
@@ -252,34 +328,68 @@
   <div class="app">
     <header>
       <div>
-        <h1>ห้องสมุดบนมือถือ</h1>
-        <div class="header-sub" id="userStatusText">ยังไม่ได้เข้าสู่ระบบ</div>
+        <h1>ระบบยืมคืนหนังสืออัตโนมัติ</h1>
+        <div class="header-sub" id="userStatusText">หน้าหลัก (ยังไม่ได้เข้าสู่ระบบ)</div>
       </div>
-      <button type="button" class="btn-outline btn-sm hidden" id="logoutBtn" onclick="logout()">ออกจากระบบ</button>
+      <div style="display:flex; gap:6px;">
+        <button type="button" class="btn-header" id="homeHeaderBtn">หน้าหลัก</button>
+        <button type="button" class="btn-header hidden" id="logoutBtn">ออกจากระบบ</button>
+      </div>
     </header>
 
     <main>
-      <div id="alertBox" class="hidden"></div>
+      <div id="alertBox" class="alert hidden"></div>
 
-      <section id="authSection">
+      <!-- 2.2.3 หน้าจอหลักของโปรแกรม (Home Page) -->
+      <section id="homeSection">
+        <div class="card">
+          <h2>2.2.3 หน้าจอหลักของโปรแกรม (Home Page)</h2>
+          <p class="muted" style="margin:0;">
+            ยินดีต้อนรับสู่ระบบยืมคืนหนังสืออัตโนมัติ ตรวจสอบสถานะหนังสือ ยืม-คืน และจัดการข้อมูลสมาชิกได้ในที่เดียว
+          </p>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-num" id="statTotalBooks">0</div>
+              <div class="stat-label">หนังสือทั้งหมด</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num ok" id="statAvailableBooks">0</div>
+              <div class="stat-label">หนังสือว่าง</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num busy" id="statBorrowedBooks">0</div>
+              <div class="stat-label">ถูกยืมแล้ว</div>
+            </div>
+          </div>
+          <div class="btn-stack">
+            <button type="button" class="btn-primary" style="margin-top:0;" id="goMemberLoginBtn">เข้าสู่ระบบสมาชิก (2.2.5)</button>
+            <button type="button" class="btn-outline" id="goRegisterBtn">สมัครสมาชิกใหม่ (2.2.4)</button>
+            <button type="button" class="btn-outline" id="goAdminLoginBtn">เข้าสู่ระบบผู้ดูแลระบบ (2.2.11)</button>
+            <button type="button" class="btn-outline" id="goGuestBooksBtn">ดูรายการหนังสือทั้งหมด (2.2.6 - 2.2.7)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- หน้ายืนยันตัวตน: 2.2.4 / 2.2.5 / 2.2.11 -->
+      <section id="authSection" class="hidden">
         <div class="tabs">
-          <button type="button" class="tab-btn active" id="tabMemberLogin" onclick="switchAuthTab('memberLogin')">เข้าสู่ระบบสมาชิก</button>
-          <button type="button" class="tab-btn" id="tabRegister" onclick="switchAuthTab('register')">สมัครสมาชิก</button>
-          <button type="button" class="tab-btn" id="tabAdminLogin" onclick="switchAuthTab('adminLogin')">ผู้ดูแลระบบ</button>
+          <button type="button" class="tab-btn active" data-auth-tab="memberLogin">เข้าสู่ระบบ</button>
+          <button type="button" class="tab-btn" data-auth-tab="register">สมัครสมาชิก</button>
+          <button type="button" class="tab-btn" data-auth-tab="adminLogin">ผู้ดูแลระบบ</button>
         </div>
 
         <div class="card" id="memberLoginForm">
-          <h2>2.2.5 เข้าสู่ระบบของสมาชิก</h2>
+          <h2>2.2.5 การเข้าสู่ระบบของสมาชิก</h2>
           <label for="loginEmail">อีเมล</label>
           <input type="email" id="loginEmail" value="somchai@mail.com" />
           <label for="loginPassword">รหัสผ่าน</label>
           <input type="password" id="loginPassword" value="1234" />
-          <button type="button" class="btn-primary" onclick="memberLogin()">เข้าสู่ระบบ</button>
-          <p class="muted" style="margin-top:8px;">บัญชีตัวอย่าง: somchai@mail.com / 1234</p>
+          <button type="button" class="btn-primary" id="memberLoginBtn">เข้าสู่ระบบสมาชิก</button>
+          <p class="muted" style="margin:8px 0 0;">บัญชีทดสอบ: somchai@mail.com / รหัสผ่าน 1234</p>
         </div>
 
         <div class="card hidden" id="registerForm">
-          <h2>2.2.4 สมัครสมาชิกเพื่อใช้งานระบบ</h2>
+          <h2>2.2.4 การสมัครสมาชิกเพื่อใช้งานระบบ</h2>
           <label for="regName">ชื่อ-นามสกุล</label>
           <input type="text" id="regName" placeholder="เช่น กิตติพงศ์ ใจดี" />
           <label for="regEmail">อีเมล</label>
@@ -288,81 +398,10 @@
           <input type="text" id="regPhone" placeholder="0812345678" />
           <label for="regPassword">รหัสผ่าน</label>
           <input type="password" id="regPassword" placeholder="ตั้งรหัสผ่าน" />
-          <button type="button" class="btn-primary" onclick="registerMember()">ยืนยันสมัครสมาชิก</button>
+          <button type="button" class="btn-primary" id="registerBtn">ยืนยันสมัครสมาชิก</button>
         </div>
 
         <div class="card hidden" id="adminLoginForm">
           <h2>2.2.11 การเข้าสู่ระบบของผู้ดูแลระบบ</h2>
           <label for="adminUser">ชื่อผู้ใช้ผู้ดูแลระบบ</label>
           <input type="text" id="adminUser" value="admin" />
-          <label for="adminPass">รหัสผ่าน</label>
-          <input type="password" id="adminPass" value="admin123" />
-          <button type="button" class="btn-primary" onclick="adminLogin()">เข้าสู่ระบบผู้ดูแลระบบ</button>
-          <p class="muted" style="margin-top:8px;">บัญชีผู้ดูแลระบบ: admin / admin123</p>
-        </div>
-      </section>
-
-      <section id="memberSection" class="hidden">
-        <div id="pageBooks">
-          <div class="card">
-            <h2>2.2.6 รายการหนังสือทั้งหมดจากฐานข้อมูล</h2>
-            <input type="text" id="searchBook" placeholder="ค้นหาชื่อหนังสือ รหัส หรือผู้แต่ง..." oninput="renderBooks()" />
-          </div>
-          <div id="bookList"></div>
-        </div>
-
-        <div id="pageBorrow" class="hidden">
-          <div class="card">
-            <h2>2.2.8 หน้าจอการยืมหนังสือ</h2>
-            <label for="borrowBookSelect">เลือกหนังสือที่ว่าง</label>
-            <select id="borrowBookSelect"></select>
-            <label for="borrowDateInput">วันที่ยืม</label>
-            <input type="date" id="borrowDateInput" />
-            <label for="dueDateInput">กำหนดส่งคืน</label>
-            <input type="date" id="dueDateInput" />
-            <button type="button" class="btn-primary" onclick="submitBorrow()">บันทึกการยืมหนังสือ</button>
-          </div>
-        </div>
-
-        <div id="pageReturn" class="hidden">
-          <div class="card">
-            <h2>2.2.9 หน้าจอการคืนหนังสือ</h2>
-            <p class="muted" style="margin:0;">แสดงรายการหนังสือที่คุณกำลังยืมอยู่ กดปุ่มเพื่อคืนหนังสือ</p>
-          </div>
-          <div id="myBorrowedList"></div>
-        </div>
-
-        <div id="pageHistory" class="hidden">
-          <div class="card">
-            <h2>2.2.10 ประวัติการยืมคืนหนังสือ</h2>
-          </div>
-          <div id="historyList"></div>
-        </div>
-      </section>
-
-      <section id="adminSection" class="hidden">
-        <div id="adminMembersPage">
-          <div class="card">
-            <h2>2.2.12 ข้อมูลสมาชิกในระบบ</h2>
-          </div>
-          <div id="adminMemberList"></div>
-        </div>
-
-        <div id="adminAddBookPage" class="hidden">
-          <div class="card">
-            <h2>2.2.13 เพิ่มรายการหนังสือใหม่</h2>
-            <label for="newBookCode">รหัสหนังสือ</label>
-            <input type="text" id="newBookCode" placeholder="เช่น B004" />
-            <label for="newBookTitle">ชื่อหนังสือ</label>
-            <input type="text" id="newBookTitle" placeholder="เช่น การออกแบบฐานข้อมูลเบื้องต้น" />
-            <label for="newBookAuthor">ผู้แต่ง</label>
-            <input type="text" id="newBookAuthor" placeholder="เช่น สมศักดิ์ รักเรียน" />
-            <label for="newBookCategory">หมวดหมู่</label>
-            <input type="text" id="newBookCategory" placeholder="เช่น เทคโนโลยี" />
-            <button type="button" class="btn-primary" onclick="addBook()">เพิ่มหนังสือเข้าฐานข้อมูล</button>
-          </div>
-          <div id="adminAllBooks"></div>
-        </div>
-
-        <div id="adminBorrowedPage" class="hidden">
-          <div class="card">
