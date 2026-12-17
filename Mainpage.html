@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>หน้าหลักสมาชิก - ระบบยืมคืนหนังสืออัตโนมัติ</title>
+  <title>หน้าจอหลัก - ระบบยืมคืนหนังสืออัตโนมัติ</title>
   <style>
     :root {
       --primary: #2563eb;
-      --primary-dark: #1d4ed8;
       --success: #16a34a;
       --danger: #dc2626;
       --bg: #f1f5f9;
@@ -16,12 +15,10 @@
       --muted: #64748b;
       --border: #e2e8f0;
     }
-
     * {
       box-sizing: border-box;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Thai", sans-serif;
     }
-
     body {
       margin: 0;
       background: #cbd5e1;
@@ -30,7 +27,6 @@
       justify-content: center;
       min-height: 100vh;
     }
-
     .app {
       width: 100%;
       max-width: 480px;
@@ -39,9 +35,7 @@
       display: flex;
       flex-direction: column;
       box-shadow: 0 0 28px rgba(15, 23, 42, 0.18);
-      position: relative;
     }
-
     header {
       background: var(--primary);
       color: #fff;
@@ -54,25 +48,37 @@
       top: 0;
       z-index: 20;
     }
-
     header h1 {
       margin: 0;
       font-size: 16px;
       font-weight: 700;
     }
-
     .header-sub {
       font-size: 12px;
-      opacity: 0.9;
+      opacity: 0.92;
       margin-top: 2px;
     }
-
+    .header-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .btn-header {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 10px;
+      font-size: 12px;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
     main {
       padding: 14px;
       flex: 1;
-      padding-bottom: 88px;
     }
-
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -80,30 +86,22 @@
       padding: 14px;
       margin-bottom: 12px;
     }
-
     .card h2 {
-      margin: 0 0 8px;
+      margin: 0 0 6px;
       font-size: 16px;
     }
-
-    .card h3 {
-      margin: 0 0 4px;
-      font-size: 14px;
-    }
-
-    .muted {
-      color: var(--muted);
+    .desc {
+      margin: 0 0 10px;
       font-size: 13px;
+      color: var(--muted);
       line-height: 1.45;
     }
-
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin: 12px 0;
+      margin-top: 10px;
     }
-
     .stat-box {
       background: #f8fafc;
       border: 1px solid var(--border);
@@ -112,125 +110,50 @@
       text-align: center;
       cursor: pointer;
     }
-
-    .stat-box:hover {
+    .stat-box.active {
       background: #eff6ff;
-      border-color: #bfdbfe;
+      border-color: var(--primary);
     }
-
     .stat-num {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 700;
       color: var(--primary);
     }
-
     .stat-num.ok {
       color: var(--success);
     }
-
     .stat-num.busy {
       color: var(--danger);
     }
-
     .stat-label {
       font-size: 11px;
       color: var(--muted);
       margin-top: 2px;
     }
-
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin: 10px 0 4px;
-    }
-
-    input,
-    select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 14px;
+    .story-card {
       background: #fff;
-      color: var(--text);
-    }
-
-    button {
-      border: none;
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      width: 100%;
-      margin-top: 10px;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-
-    .btn-success {
-      background: var(--success);
-      color: #fff;
-    }
-
-    .btn-outline {
-      background: #fff;
-      color: var(--text);
       border: 1px solid var(--border);
-      width: 100%;
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 10px;
     }
-
-    .btn-header {
-      background: rgba(255, 255, 255, 0.18);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      padding: 6px 10px;
-      font-size: 12px;
-      white-space: nowrap;
-      border-radius: 8px;
-      font-weight: 600;
-    }
-
-    .btn-sm {
-      padding: 7px 12px;
-      font-size: 12px;
-      margin-top: 8px;
-      width: auto;
-    }
-
-    .btn-stack {
-      display: grid;
+    .row-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
       gap: 8px;
-      margin-top: 10px;
     }
-
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin: 10px 0;
+    .story-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
     }
-
-    .tab-btn {
-      background: #e2e8f0;
-      color: var(--text);
+    .muted {
+      color: var(--muted);
       font-size: 12px;
-      padding: 9px 6px;
+      margin-top: 4px;
+      line-height: 1.4;
     }
-
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-    }
-
     .badge {
       display: inline-block;
       padding: 3px 9px;
@@ -239,196 +162,74 @@
       font-weight: 700;
       white-space: nowrap;
     }
-
     .badge-available {
       background: #dcfce7;
       color: #166534;
     }
-
     .badge-borrowed {
       background: #fee2e2;
       color: #991b1b;
     }
-
-    .badge-returned {
-      background: #e0f2fe;
-      color: #075985;
+    .volumes-box {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
-
-    .showcase-header {
+    .volume-item {
+      padding: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 4px;
     }
-
-    .showcase-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-top: 10px;
+    .volume-info {
+      min-width: 0;
     }
-
-    .book-tile {
-      display: flex;
-      flex-direction: column;
-      text-align: left;
-      padding: 0;
-      background: #fff;
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
-      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
-    }
-
-    .book-tile:hover {
-      transform: translateY(-3px);
-      border-color: #93c5fd;
-      box-shadow: 0 10px 18px rgba(15, 23, 42, 0.12);
-    }
-
-    .book-cover {
-      height: 118px;
-      padding: 10px 10px 12px 18px;
-      color: #fff;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      box-shadow: inset 10px 0 0 rgba(0, 0, 0, 0.2), inset 0 -18px 24px rgba(0, 0, 0, 0.18);
-    }
-
-    .book-cover::after {
-      content: "";
-      position: absolute;
-      left: 10px;
-      top: 0;
-      bottom: 0;
-      width: 2px;
-      background: rgba(255, 255, 255, 0.35);
-    }
-
-    .book-cover-code {
-      font-size: 10px;
-      font-weight: 700;
-      opacity: 0.92;
-      letter-spacing: 0.5px;
-    }
-
-    .book-cover-title {
+    .volume-name {
       font-size: 13px;
       font-weight: 700;
-      line-height: 1.32;
     }
-
-    .book-tile-body {
-      padding: 9px 10px 10px;
-      width: 100%;
-    }
-
-    .book-tile-cat {
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .preview-banner {
-      border-radius: 12px;
-      padding: 16px 16px 16px 24px;
-      color: #fff;
-      margin-bottom: 12px;
-      box-shadow: inset 10px 0 0 rgba(0, 0, 0, 0.2);
-    }
-
-    .preview-banner h2 {
-      margin: 6px 0 4px;
-      font-size: 18px;
-      color: #fff;
-    }
-
-    .preview-meta {
-      font-size: 12px;
-      opacity: 0.92;
-    }
-
-    .sample-box {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      margin: 12px 0;
-      font-size: 13px;
-      line-height: 1.65;
-      color: var(--text);
-    }
-
-    .item-card {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      margin-top: 10px;
-      background: #fff;
-    }
-
-    .row-between {
+    .volume-actions {
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
     }
-
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 480px;
-      background: #fff;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      padding: 6px 4px;
-      z-index: 20;
-    }
-
-    .bottom-nav.admin-nav {
-      grid-template-columns: repeat(4, 1fr);
-    }
-
-    .nav-btn {
-      background: transparent;
-      color: var(--muted);
-      font-size: 11px;
-      padding: 8px 2px;
+    button {
+      border: none;
       border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
     }
-
-    .nav-btn.active {
-      color: var(--primary);
-      background: #eff6ff;
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
     }
-
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
     .alert {
       padding: 10px 12px;
       border-radius: 8px;
       font-size: 13px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       font-weight: 600;
     }
-
     .alert-ok {
       background: #dcfce7;
       color: #166534;
     }
-
     .alert-err {
       background: #fee2e2;
       color: #991b1b;
     }
-
     .hidden {
       display: none !important;
     }
@@ -439,35 +240,264 @@
     <header>
       <div>
         <h1>ระบบยืมคืนหนังสืออัตโนมัติ</h1>
-        <div class="header-sub" id="userStatusText">กำลังโหลดข้อมูลผู้ใช้...</div>
+        <div class="header-sub" id="userStatusText">ผู้ใช้งานทั่วไป (4 เรื่อง 20 เล่ม)</div>
       </div>
-      <div style="display:flex; gap:6px;">
-        <button type="button" class="btn-header" id="homeHeaderBtn">หน้าหลัก</button>
-        <button type="button" class="btn-header" id="logoutBtn">ออกจากระบบ</button>
+      <div class="header-actions">
+        <a href="index.html" class="btn-header">หน้าหลัก</a>
+        <button type="button" id="logoutBtn" class="btn-header">ออกจากระบบ</button>
       </div>
     </header>
-
     <main>
       <div id="alertBox" class="alert hidden"></div>
-
-      <section id="homeSection">
-        <div class="card">
-          <h2>หน้าจอหลักของโปรแกรม</h2>
-          <p class="muted" id="welcomeText" style="margin:0;">
-            เข้าสู่ระบบเรียบร้อยแล้ว เลือกเมนูเพื่อดูรายการหนังสือ ยืม-คืน หรือจัดการข้อมูลได้ทันที
-          </p>
-          <div class="stats-grid">
-            <button type="button" class="stat-box" data-filter-books="all">
-              <div class="stat-num" id="statTotalBooks">0</div>
-              <div class="stat-label">หนังสือทั้งหมด</div>
-            </button>
-            <button type="button" class="stat-box" data-filter-books="available">
-              <div class="stat-num ok" id="statAvailableBooks">0</div>
-              <div class="stat-label">หนังสือว่าง</div>
-            </button>
-            <button type="button" class="stat-box" data-filter-books="borrowed">
-              <div class="stat-num busy" id="statBorrowedBooks">0</div>
-              <div class="stat-label">ถูกยืมแล้ว</div>
-            </button>
-          </div>
-          <div class="btn-stack" id="memberQuickActions">
+      <div class="card">
+        <h2>หน้าจอหลักของโปรแกรม</h2>
+        <p class="desc">แสดงทั้งหมด 4 เรื่อง เรื่องละ 5 เล่ม (รวม 20 เล่ม) กดยืม-คืนรายเล่มได้ทันที</p>
+        <div class="stats-grid">
+          <button type="button" class="stat-box active" data-filter="all">
+            <div class="stat-num" id="statTotal">20</div>
+            <div class="stat-label">หนังสือทั้งหมด</div>
+          </button>
+          <button type="button" class="stat-box" data-filter="available">
+            <div class="stat-num ok" id="statAvailable">18</div>
+            <div class="stat-label">หนังสือว่าง</div>
+          </button>
+          <button type="button" class="stat-box" data-filter="borrowed">
+            <div class="stat-num busy" id="statBorrowed">2</div>
+            <div class="stat-label">ถูกยืมแล้ว</div>
+          </button>
+        </div>
+      </div>
+      <div id="bookContainer"></div>
+    </main>
+  </div>
+  <script>
+    (function () {
+      const STORAGE_KEY = "auto_library_db_v3";
+      const SESSION_KEY = "auto_library_session_v2";
+      const defaultBooks = [
+        { code: "B001", series: "เรื่องที่ 1: พื้นฐานการเขียนเว็บยุคใหม่", title: "เล่ม 1: โครงสร้างเอกสาร HTML5", author: "วิชัย พัฒนากุล", category: "เทคโนโลยีเว็บ", status: "available" },
+        { code: "B002", series: "เรื่องที่ 1: พื้นฐานการเขียนเว็บยุคใหม่", title: "เล่ม 2: การใช้แท็กเชิงความหมาย", author: "วิชัย พัฒนากุล", category: "เทคโนโลยีเว็บ", status: "available" },
+        { code: "B003", series: "เรื่องที่ 1: พื้นฐานการเขียนเว็บยุคใหม่", title: "เล่ม 3: การจัดเลย์เอาต์ด้วย Flexbox", author: "วิชัย พัฒนากุล", category: "เทคโนโลยีเว็บ", status: "available" },
+        { code: "B004", series: "เรื่องที่ 1: พื้นฐานการเขียนเว็บยุคใหม่", title: "เล่ม 4: การจัดกริดด้วย CSS Grid", author: "วิชัย พัฒนากุล", category: "เทคโนโลยีเว็บ", status: "available" },
+        { code: "B005", series: "เรื่องที่ 1: พื้นฐานการเขียนเว็บยุคใหม่", title: "เล่ม 5: การออกแบบรองรับมือถือ", author: "วิชัย พัฒนากุล", category: "เทคโนโลยีเว็บ", status: "available" },
+        { code: "B006", series: "เรื่องที่ 2: ฐานข้อมูลเชิงสัมพันธ์และการออกแบบ", title: "เล่ม 1: แนวคิดฐานข้อมูลและ DBMS", author: "อารีย์ ศรีสุข", category: "ฐานข้อมูล", status: "available" },
+        { code: "B007", series: "เรื่องที่ 2: ฐานข้อมูลเชิงสัมพันธ์และการออกแบบ", title: "เล่ม 2: การเขียนแผนภาพ ER Diagram", author: "อารีย์ ศรีสุข", category: "ฐานข้อมูล", status: "borrowed" },
+        { code: "B008", series: "เรื่องที่ 2: ฐานข้อมูลเชิงสัมพันธ์และการออกแบบ", title: "เล่ม 3: คีย์หลักและคีย์นอก", author: "อารีย์ ศรีสุข", category: "ฐานข้อมูล", status: "available" },
+        { code: "B009", series: "เรื่องที่ 2: ฐานข้อมูลเชิงสัมพันธ์และการออกแบบ", title: "เล่ม 4: การทำ Normalization 1NF-3NF", author: "อารีย์ ศรีสุข", category: "ฐานข้อมูล", status: "available" },
+        { code: "B010", series: "เรื่องที่ 2: ฐานข้อมูลเชิงสัมพันธ์และการออกแบบ", title: "เล่ม 5: คำสั่ง SQL และการ JOIN ตาราง", author: "อารีย์ ศรีสุข", category: "ฐานข้อมูล", status: "available" },
+        { code: "B011", series: "เรื่องที่ 3: การเขียนโปรแกรมเชิงวัตถุ", title: "เล่ม 1: คลาสและออบเจกต์เบื้องต้น", author: "ธนากร วิทยา", category: "การเขียนโปรแกรม", status: "available" },
+        { code: "B012", series: "เรื่องที่ 3: การเขียนโปรแกรมเชิงวัตถุ", title: "เล่ม 2: คอนสตรักเตอร์และค่าเริ่มต้น", author: "ธนากร วิทยา", category: "การเขียนโปรแกรม", status: "available" },
+        { code: "B013", series: "เรื่องที่ 3: การเขียนโปรแกรมเชิงวัตถุ", title: "เล่ม 3: การห่อหุ้มข้อมูล Encapsulation", author: "ธนากร วิทยา", category: "การเขียนโปรแกรม", status: "available" },
+        { code: "B014", series: "เรื่องที่ 3: การเขียนโปรแกรมเชิงวัตถุ", title: "เล่ม 4: การสืบทอด Inheritance", author: "ธนากร วิทยา", category: "การเขียนโปรแกรม", status: "borrowed" },
+        { code: "B015", series: "เรื่องที่ 3: การเขียนโปรแกรมเชิงวัตถุ", title: "เล่ม 5: พหุสัณฐาน Polymorphism", author: "ธนากร วิทยา", category: "การเขียนโปรแกรม", status: "available" },
+        { code: "B016", series: "เรื่องที่ 4: การวิเคราะห์และออกแบบระบบ", title: "เล่ม 1: วงจรการพัฒนาระบบ SDLC", author: "นภา เก่งกาจ", category: "วิศวกรรมซอฟต์แวร์", status: "available" },
+        { code: "B017", series: "เรื่องที่ 4: การวิเคราะห์และออกแบบระบบ", title: "เล่ม 2: การเก็บความต้องการผู้ใช้", author: "นภา เก่งกาจ", category: "วิศวกรรมซอฟต์แวร์", status: "available" },
+{ code: "B018", series: "เรื่องที่ 4: การวิเคราะห์และออกแบบระบบ", title: "เล่ม 3: การเขียน Use Case Diagram", author: "นภา เก่งกาจ", category: "วิศวกรรมซอฟต์แวร์", status: "available" },
+{ code: "B019", series: "เรื่องที่ 4: การวิเคราะห์และออกแบบระบบ", title: "เล่ม 4: การออกแบบหน้าจอ Wireframe", author: "นภา เก่งกาจ", category: "วิศวกรรมซอฟต์แวร์", status: "available" },
+{ code: "B020", series: "เรื่องที่ 4: การวิเคราะห์และออกแบบระบบ", title: "เล่ม 5: การทดสอบระบบก่อนใช้งานจริง", author: "นภา เก่งกาจ", category: "วิศวกรรมซอฟต์แวร์", status: "available" }
+];
+let activeFilter = "all";
+const alertBox = document.getElementById("alertBox");
+const userStatusText = document.getElementById("userStatusText");
+const logoutBtn = document.getElementById("logoutBtn");
+const statTotal = document.getElementById("statTotal");
+const statAvailable = document.getElementById("statAvailable");
+const statBorrowed = document.getElementById("statBorrowed");
+const bookContainer = document.getElementById("bookContainer");
+const filterButtons = Array.from(document.querySelectorAll(".stat-box"));
+function safeReadJson(key) {
+try {
+const raw = localStorage.getItem(key);
+return raw ? JSON.parse(raw) : null;
+} catch (err) {
+return null;
+}
+}
+function safeWriteJson(key, value) {
+try {
+localStorage.setItem(key, JSON.stringify(value));
+} catch (err) {
+showAlert("ไม่สามารถบันทึกข้อมูลลงเบราว์เซอร์ได้", true);
+}
+}
+function loadDb() {
+const stored = safeReadJson(STORAGE_KEY);
+if (stored && Array.isArray(stored.books) && stored.books.length > 0) {
+if (!Array.isArray(stored.history)) {
+stored.history = [];
+}
+return stored;
+}
+const initial = {
+books: defaultBooks.map(function (b) {
+return Object.assign({}, b);
+}),
+history: []
+};
+safeWriteJson(STORAGE_KEY, initial);
+return initial;
+}
+function loadSession() {
+return safeReadJson(SESSION_KEY);
+}
+function showAlert(message, isError) {
+alertBox.textContent = message;
+alertBox.className = "alert " + (isError ? "alert-err" : "alert-ok");
+}
+function createEl(tag, className, text) {
+const el = document.createElement(tag);
+if (className) {
+el.className = className;
+}
+if (text !== undefined) {
+el.textContent = text;
+}
+return el;
+}
+function toggleBookStatus(code) {
+const db = loadDb();
+const book = db.books.find(function (item) {
+return item.code === code;
+});
+if (!book) {
+showAlert("ไม่พบข้อมูลหนังสือรหัส " + code, true);
+return;
+}
+const session = loadSession();
+const actor = (session && (session.name || session.email || session.user)) || "ผู้ใช้งานทั่วไป";
+const today = new Date().toISOString().slice(0, 10);
+if (book.status === "available") {
+book.status = "borrowed";
+book.borrowedBy = actor;
+db.history.unshift({
+code: book.code,
+title: book.series + " - " + book.title,
+user: actor,
+action: "ยืม",
+date: today
+});
+showAlert('ยืม "' + book.title + '" เรียบร้อยแล้ว', false);
+} else {
+book.status = "available";
+book.borrowedBy = "";
+db.history.unshift({
+code: book.code,
+title: book.series + " - " + book.title,
+user: actor,
+action: "คืน",
+date: today
+});
+showAlert('คืน "' + book.title + '" เรียบร้อยแล้ว', false);
+}
+safeWriteJson(STORAGE_KEY, db);
+render();
+}
+function render() {
+const db = loadDb();
+const session = loadSession();
+if (session && (session.name || session.email || session.user)) {
+userStatusText.textContent = "ผู้ใช้: " + (session.name || session.email || session.user);
+} else {
+userStatusText.textContent = "ผู้ใช้งานทั่วไป (4 เรื่อง " + db.books.length + " เล่ม)";
+}
+const total = db.books.length;
+const available = db.books.filter(function (b) {
+return b.status === "available";
+}).length;
+const borrowed = total - available;
+statTotal.textContent = String(total);
+statAvailable.textContent = String(available);
+statBorrowed.textContent = String(borrowed);
+const filtered = db.books.filter(function (book) {
+if (activeFilter === "available" && book.status !== "available") return false;
+if (activeFilter === "borrowed" && book.status !== "borrowed") return false;
+return true;
+});
+bookContainer.innerHTML = "";
+if (filtered.length === 0) {
+const emptyCard = createEl("div", "card");
+emptyCard.appendChild(createEl("p", "muted", "ไม่มีหนังสือในสถานะที่เลือก"));
+bookContainer.appendChild(emptyCard);
+return;
+}
+const groups = new Map();
+filtered.forEach(function (book) {
+if (!groups.has(book.series)) {
+groups.set(book.series, []);
+}
+groups.get(book.series).push(book);
+});
+groups.forEach(function (booksInSeries, seriesName) {
+const first = booksInSeries[0];
+const card = createEl("section", "story-card");
+const topRow = createEl("div", "row-between");
+const info = createEl("div");
+info.appendChild(createEl("h3", "story-title", seriesName));
+info.appendChild(
+createEl(
+"div",
+"muted",
+"ผู้แต่ง: " + first.author + " | หมวดหมู่: " + first.category + " | แสดง " + booksInSeries.length + " เล่ม"
+)
+);
+topRow.appendChild(info);
+card.appendChild(topRow);
+const volumesBox = createEl("div", "volumes-box");
+booksInSeries.forEach(function (book) {
+const isAvailable = book.status === "available";
+const item = createEl("div", "volume-item");
+const volInfo = createEl("div", "volume-info");
+volInfo.appendChild(createEl("div", "volume-name", book.title));
+volInfo.appendChild(createEl("div", "muted", "รหัส: " + book.code));
+const volActions = createEl("div", "volume-actions");
+volActions.appendChild(
+createEl(
+"span",
+"badge " + (isAvailable ? "badge-available" : "badge-borrowed"),
+isAvailable ? "ว่าง" : "ถูกยืม"
+)
+);
+const statusBtn = createEl(
+"button",
+isAvailable ? "btn-primary" : "btn-success",
+isAvailable ? "ยืม" : "คืน"
+);
+statusBtn.type = "button";
+statusBtn.dataset.action = "toggle-status";
+statusBtn.dataset.code = book.code;
+volActions.appendChild(statusBtn);
+item.appendChild(volInfo);
+item.appendChild(volActions);
+volumesBox.appendChild(item);
+});
+card.appendChild(volumesBox);
+bookContainer.appendChild(card);
+});
+}
+logoutBtn.addEventListener("click", function () {
+try {
+localStorage.removeItem(SESSION_KEY);
+} catch (err) {}
+window.location.href = "index.html";
+});
+filterButtons.forEach(function (btn) {
+btn.addEventListener("click", function () {
+activeFilter = btn.dataset.filter || "all";
+filterButtons.forEach(function (el) {
+el.classList.toggle("active", el === btn);
+});
+render();
+});
+});
+bookContainer.addEventListener("click", function (event) {
+const target = event.target.closest("button[data-action]");
+if (!target) return;
+if (target.dataset.action === "toggle-status") {
+toggleBookStatus(target.dataset.code);
+}
+});
+render();
+})();
+  </script>
+</body>
+</html>
