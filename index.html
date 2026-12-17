@@ -10,7 +10,6 @@
       --primary-dark: #1d4ed8;
       --success: #16a34a;
       --danger: #dc2626;
-      --warning: #d97706;
       --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
@@ -84,11 +83,6 @@
       font-size: 16px;
     }
 
-    .card h3 {
-      margin: 0 0 6px;
-      font-size: 15px;
-    }
-
     .muted {
       color: var(--muted);
       font-size: 13px;
@@ -135,11 +129,6 @@
       color: #fff;
     }
 
-    .btn-danger {
-      background: var(--danger);
-      color: #fff;
-    }
-
     .btn-outline {
       background: #fff;
       color: var(--text);
@@ -176,6 +165,7 @@
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
+      white-space: nowrap;
     }
 
     .badge-available {
@@ -220,19 +210,20 @@
       padding: 6px 4px;
     }
 
+    .bottom-nav.admin-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
     .nav-btn {
       background: transparent;
       color: var(--muted);
-      font-size: 11px;
-      padding: 6px 2px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
+      font-size: 12px;
+      padding: 8px 4px;
     }
 
     .nav-btn.active {
       color: var(--primary);
+      background: #eff6ff;
     }
 
     .alert {
@@ -264,92 +255,83 @@
         <h1>ห้องสมุดบนมือถือ</h1>
         <div class="header-sub" id="userStatusText">ยังไม่ได้เข้าสู่ระบบ</div>
       </div>
-      <button class="btn-outline btn-sm hidden" id="logoutBtn" onclick="logout()">ออกจากระบบ</button>
+      <button type="button" class="btn-outline btn-sm hidden" id="logoutBtn" onclick="logout()">ออกจากระบบ</button>
     </header>
 
     <main>
       <div id="alertBox" class="hidden"></div>
 
-      <!-- หน้ายืนยันตัวตน: 2.2.4 สมัครสมาชิก, 2.2.5 เข้าสู่ระบบสมาชิก, 2.2.11 เข้าสู่ระบบผู้ดูแลระบบ -->
       <section id="authSection">
         <div class="tabs">
-          <button class="tab-btn active" id="tabMemberLogin" onclick="switchAuthTab('memberLogin')">เข้าสู่ระบบสมาชิก</button>
-          <button class="tab-btn" id="tabRegister" onclick="switchAuthTab('register')">สมัครสมาชิก</button>
-          <button class="tab-btn" id="tabAdminLogin" onclick="switchAuthTab('adminLogin')">ผู้ดูแลระบบ</button>
+          <button type="button" class="tab-btn active" id="tabMemberLogin" onclick="switchAuthTab('memberLogin')">เข้าสู่ระบบสมาชิก</button>
+          <button type="button" class="tab-btn" id="tabRegister" onclick="switchAuthTab('register')">สมัครสมาชิก</button>
+          <button type="button" class="tab-btn" id="tabAdminLogin" onclick="switchAuthTab('adminLogin')">ผู้ดูแลระบบ</button>
         </div>
 
-        <!-- 2.2.5 เข้าสู่ระบบสมาชิก -->
         <div class="card" id="memberLoginForm">
           <h2>2.2.5 เข้าสู่ระบบของสมาชิก</h2>
-          <label>อีเมล</label>
+          <label for="loginEmail">อีเมล</label>
           <input type="email" id="loginEmail" placeholder="somchai@mail.com" value="somchai@mail.com" />
-          <label>รหัสผ่าน</label>
+          <label for="loginPassword">รหัสผ่าน</label>
           <input type="password" id="loginPassword" placeholder="รหัสผ่าน" value="1234" />
-          <button class="btn-primary" onclick="memberLogin()">เข้าสู่ระบบ</button>
+          <button type="button" class="btn-primary" onclick="memberLogin()">เข้าสู่ระบบ</button>
           <p class="muted" style="margin-top:8px;">บัญชีตัวอย่าง: somchai@mail.com / 1234</p>
         </div>
 
-        <!-- 2.2.4 สมัครสมาชิก -->
         <div class="card hidden" id="registerForm">
           <h2>2.2.4 สมัครสมาชิกเพื่อใช้งานระบบ</h2>
-          <label>ชื่อ-นามสกุล</label>
+          <label for="regName">ชื่อ-นามสกุล</label>
           <input type="text" id="regName" placeholder="เช่น กิตติพงศ์ ใจดี" />
-          <label>อีเมล</label>
+          <label for="regEmail">อีเมล</label>
           <input type="email" id="regEmail" placeholder="example@mail.com" />
-          <label>เบอร์โทรศัพท์</label>
+          <label for="regPhone">เบอร์โทรศัพท์</label>
           <input type="text" id="regPhone" placeholder="0812345678" />
-          <label>รหัสผ่าน</label>
+          <label for="regPassword">รหัสผ่าน</label>
           <input type="password" id="regPassword" placeholder="ตั้งรหัสผ่าน" />
-          <button class="btn-primary" onclick="registerMember()">ยืนยันสมัครสมาชิก</button>
+          <button type="button" class="btn-primary" onclick="registerMember()">ยืนยันสมัครสมาชิก</button>
         </div>
 
-        <!-- 2.2.11 เข้าสู่ระบบผู้ดูแลระบบ -->
         <div class="card hidden" id="adminLoginForm">
           <h2>2.2.11 การเข้าสู่ระบบของผู้ดูแลระบบ</h2>
-          <label>ชื่อผู้ใช้ผู้ดูแลระบบ</label>
+          <label for="adminUser">ชื่อผู้ใช้ผู้ดูแลระบบ</label>
           <input type="text" id="adminUser" value="admin" />
-          <label>รหัสผ่าน</label>
+          <label for="adminPass">รหัสผ่าน</label>
           <input type="password" id="adminPass" value="admin123" />
-          <button class="btn-primary" onclick="adminLogin()">เข้าสู่ระบบผู้ดูแลระบบ</button>
+          <button type="button" class="btn-primary" onclick="adminLogin()">เข้าสู่ระบบผู้ดูแลระบบ</button>
           <p class="muted" style="margin-top:8px;">บัญชีผู้ดูแลระบบ: admin / admin123</p>
         </div>
       </section>
 
-      <!-- ส่วนผู้ใช้งานระบบ (สมาชิก) -->
       <section id="memberSection" class="hidden">
-        <!-- 2.2.6 & 2.2.7 รายการหนังสือทั้งหมดและสถานะ -->
         <div id="pageBooks">
           <div class="card">
             <h2>2.2.6 รายการหนังสือทั้งหมดจากฐานข้อมูล</h2>
-            <input type="text" id="searchBook" placeholder="ค้นหาชื่อหนังสือหรือผู้แต่ง..." oninput="renderBooks()" />
+            <input type="text" id="searchBook" placeholder="ค้นหาชื่อหนังสือ รหัส หรือผู้แต่ง..." oninput="renderBooks()" />
           </div>
           <div id="bookList"></div>
         </div>
 
-        <!-- 2.2.8 หน้าจอการยืมหนังสือ -->
         <div id="pageBorrow" class="hidden">
           <div class="card">
             <h2>2.2.8 หน้าจอการยืมหนังสือ</h2>
-            <label>เลือกหนังสือที่ว่าง</label>
+            <label for="borrowBookSelect">เลือกหนังสือที่ว่าง</label>
             <select id="borrowBookSelect"></select>
-            <label>วันที่ยืม</label>
+            <label for="borrowDateInput">วันที่ยืม</label>
             <input type="date" id="borrowDateInput" />
-            <label>กำหนดส่งคืน</label>
+            <label for="dueDateInput">กำหนดส่งคืน</label>
             <input type="date" id="dueDateInput" />
-            <button class="btn-primary" onclick="submitBorrow()">บันทึกการยืมหนังสือ</button>
+            <button type="button" class="btn-primary" onclick="submitBorrow()">บันทึกการยืมหนังสือ</button>
           </div>
         </div>
 
-        <!-- 2.2.9 หน้าจอการคืนหนังสือ -->
         <div id="pageReturn" class="hidden">
           <div class="card">
             <h2>2.2.9 หน้าจอการคืนหนังสือ</h2>
-            <p class="muted">แสดงรายการหนังสือที่คุณกำลังยืมอยู่ กดปุ่มเพื่อคืนหนังสือ</p>
+            <p class="muted" style="margin:0;">แสดงรายการหนังสือที่คุณกำลังยืมอยู่ กดปุ่มเพื่อคืนหนังสือ</p>
           </div>
           <div id="myBorrowedList"></div>
         </div>
 
-        <!-- 2.2.10 หน้าจอประวัติการยืมคืนหนังสือ -->
         <div id="pageHistory" class="hidden">
           <div class="card">
             <h2>2.2.10 ประวัติการยืมคืนหนังสือ</h2>
@@ -358,9 +340,7 @@
         </div>
       </section>
 
-      <!-- ส่วนผู้ดูแลระบบ -->
       <section id="adminSection" class="hidden">
-        <!-- 2.2.12 แสดงข้อมูลสมาชิก -->
         <div id="adminMembersPage">
           <div class="card">
             <h2>2.2.12 ข้อมูลสมาชิกในระบบ</h2>
@@ -368,13 +348,19 @@
           <div id="adminMemberList"></div>
         </div>
 
-        <!-- 2.2.13 เพิ่มรายการหนังสือ -->
         <div id="adminAddBookPage" class="hidden">
           <div class="card">
             <h2>2.2.13 เพิ่มรายการหนังสือใหม่</h2>
-            <label>รหัสหนังสือ</label>
+            <label for="newBookCode">รหัสหนังสือ</label>
             <input type="text" id="newBookCode" placeholder="เช่น B004" />
-            <label>ชื่อหนังสือ</label>
+            <label for="newBookTitle">ชื่อหนังสือ</label>
             <input type="text" id="newBookTitle" placeholder="เช่น การออกแบบฐานข้อมูลเบื้องต้น" />
-            <label>ผู้แต่ง</label>
+            <label for="newBookAuthor">ผู้แต่ง</label>
             <input type="text" id="newBookAuthor" placeholder="เช่น สมศักดิ์ รักเรียน" />
+            <label for="newBookCategory">หมวดหมู่</label>
+            <input type="text" id="newBookCategory" placeholder="เช่น เทคโนโลยี" />
+            <button type="button" class="btn-primary" onclick="addBook()">เพิ่มหนังสือเข้าฐานข้อมูล</button>
+          </div>
+          <div id="adminAllBooks"></div>
+        </div>
+
