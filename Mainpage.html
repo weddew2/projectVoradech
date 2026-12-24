@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -15,10 +16,12 @@
       --muted: #64748b;
       --border: #e2e8f0;
     }
+
     * {
       box-sizing: border-box;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Thai", sans-serif;
     }
+
     body {
       margin: 0;
       background: #cbd5e1;
@@ -27,6 +30,7 @@
       justify-content: center;
       min-height: 100vh;
     }
+
     .app {
       width: 100%;
       max-width: 480px;
@@ -36,6 +40,7 @@
       flex-direction: column;
       box-shadow: 0 0 28px rgba(15, 23, 42, 0.18);
     }
+
     header {
       background: var(--primary);
       color: #fff;
@@ -48,21 +53,25 @@
       top: 0;
       z-index: 20;
     }
+
     header h1 {
       margin: 0;
       font-size: 16px;
       font-weight: 700;
     }
+
     .header-sub {
       font-size: 12px;
       opacity: 0.92;
       margin-top: 2px;
     }
+
     .header-actions {
       display: flex;
       gap: 6px;
       align-items: center;
     }
+
     .btn-header {
       background: rgba(255, 255, 255, 0.18);
       color: #fff;
@@ -75,10 +84,12 @@
       white-space: nowrap;
       cursor: pointer;
     }
+
     main {
       padding: 14px;
       flex: 1;
     }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -86,22 +97,26 @@
       padding: 14px;
       margin-bottom: 12px;
     }
+
     .card h2 {
       margin: 0 0 6px;
       font-size: 16px;
     }
+
     .desc {
       margin: 0 0 10px;
       font-size: 13px;
       color: var(--muted);
       line-height: 1.45;
     }
+
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       margin-top: 10px;
     }
+
     .stat-box {
       background: #f8fafc;
       border: 1px solid var(--border);
@@ -110,26 +125,32 @@
       text-align: center;
       cursor: pointer;
     }
+
     .stat-box.active {
       background: #eff6ff;
       border-color: var(--primary);
     }
+
     .stat-num {
       font-size: 19px;
       font-weight: 700;
       color: var(--primary);
     }
+
     .stat-num.ok {
       color: var(--success);
     }
+
     .stat-num.busy {
       color: var(--danger);
     }
+
     .stat-label {
       font-size: 11px;
       color: var(--muted);
       margin-top: 2px;
     }
+
     .story-card {
       background: #fff;
       border: 1px solid var(--border);
@@ -137,23 +158,27 @@
       padding: 13px;
       margin-bottom: 10px;
     }
+
     .row-between {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 8px;
     }
+
     .story-title {
       margin: 0;
       font-size: 15px;
       font-weight: 700;
     }
+
     .muted {
       color: var(--muted);
       font-size: 12px;
       margin-top: 4px;
       line-height: 1.4;
     }
+
     .badge {
       display: inline-block;
       padding: 3px 9px;
@@ -162,20 +187,24 @@
       font-weight: 700;
       white-space: nowrap;
     }
+
     .badge-available {
       background: #dcfce7;
       color: #166534;
     }
+
     .badge-borrowed {
       background: #fee2e2;
       color: #991b1b;
     }
+
     .volumes-box {
       margin-top: 10px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
+
     .volume-item {
       padding: 10px;
       background: #f8fafc;
@@ -186,7 +215,7 @@
       align-items: center;
       gap: 8px;
     }
-    .volume-item { align-items: center; }
+
     .volume-main {
       display: flex;
       align-items: center;
@@ -194,7 +223,11 @@
       min-width: 0;
       flex: 1;
     }
-    .volume-content { min-width: 0; }
+
+    .volume-content {
+      min-width: 0;
+    }
+
     .book-cover {
       width: 54px;
       min-width: 54px;
@@ -210,23 +243,52 @@
       border-left: 4px solid rgba(0, 0, 0, 0.22);
       background: linear-gradient(145deg, #2563eb, #1e3a8a);
     }
-    .book-cover.web { background: linear-gradient(145deg, #0ea5e9, #1e40af); }
-    .book-cover.database { background: linear-gradient(145deg, #8b5cf6, #4c1d95); }
-    .book-cover.programming { background: linear-gradient(145deg, #0f766e, #064e3b); }
-    .book-cover.system { background: linear-gradient(145deg, #ea580c, #9a3412); }
-    .cover-label { font-size: 8px; line-height: 1.15; font-weight: 700; }
-    .cover-mark { font-size: 17px; line-height: 1; font-weight: 800; text-align: center; }
-    .volume-info { min-width: 0; }
+
+    .book-cover.web {
+      background: linear-gradient(145deg, #0ea5e9, #1e40af);
+    }
+
+    .book-cover.database {
+      background: linear-gradient(145deg, #8b5cf6, #4c1d95);
+    }
+
+    .book-cover.programming {
+      background: linear-gradient(145deg, #0f766e, #064e3b);
+    }
+
+    .book-cover.system {
+      background: linear-gradient(145deg, #ea580c, #9a3412);
+    }
+
+    .cover-label {
+      font-size: 8px;
+      line-height: 1.15;
+      font-weight: 700;
+    }
+
+    .cover-mark {
+      font-size: 17px;
+      line-height: 1;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .volume-info {
+      min-width: 0;
+    }
+
     .volume-name {
       font-size: 13px;
       font-weight: 700;
     }
+
     .volume-actions {
       display: flex;
       align-items: center;
       gap: 6px;
       flex-shrink: 0;
     }
+
     button {
       border: none;
       border-radius: 8px;
@@ -235,14 +297,17 @@
       font-weight: 600;
       cursor: pointer;
     }
+
     .btn-primary {
       background: var(--primary);
       color: #fff;
     }
+
     .btn-success {
       background: var(--success);
       color: #fff;
     }
+
     .alert {
       padding: 10px 12px;
       border-radius: 8px;
@@ -250,292 +315,534 @@
       margin-bottom: 10px;
       font-weight: 600;
     }
+
     .alert-ok {
       background: #dcfce7;
       color: #166534;
     }
+
     .alert-err {
       background: #fee2e2;
       color: #991b1b;
     }
+
     .hidden {
       display: none !important;
     }
+
+    @media (max-width: 380px) {
+      .volume-item {
+        align-items: flex-start;
+      }
+
+      .volume-actions {
+        flex-direction: column;
+      }
+
+      .volume-name {
+        font-size: 12px;
+      }
+    }
   </style>
 </head>
+
 <body>
   <div class="app">
+
     <header>
       <div>
         <h1>ระบบยืมคืนหนังสืออัตโนมัติ</h1>
-        <div class="header-sub" id="userStatusText">ผู้ใช้งานทั่วไป (4 เรื่อง 20 เล่ม)</div>
+        <div class="header-sub" id="userStatusText">
+          ผู้ใช้งานทั่วไป (4 เรื่อง 20 เล่ม)
+        </div>
       </div>
+
       <div class="header-actions">
         <a href="index.html" class="btn-header">หน้าหลัก</a>
-        <button type="button" id="logoutBtn" class="btn-header">ออกจากระบบ</button>
+        <button type="button" id="logoutBtn" class="btn-header">
+          ออกจากระบบ
+        </button>
       </div>
     </header>
+
     <main>
       <div id="alertBox" class="alert hidden"></div>
+
       <div class="card">
         <h2>หน้าจอหลักของโปรแกรม</h2>
-        <p class="desc">แสดงทั้งหมด 4 เรื่อง เรื่องละ 5 เล่ม (รวม 20 เล่ม) กดยืม-คืนรายเล่มได้ทันที</p>
+
+        <p class="desc">
+          แสดงทั้งหมด 4 เรื่อง เรื่องละ 5 เล่ม (รวม 20 เล่ม)
+          กดยืม-คืนรายเล่มได้ทันที
+        </p>
+
         <div class="stats-grid">
+
           <button type="button" class="stat-box active" data-filter="all">
             <div class="stat-num" id="statTotal">20</div>
             <div class="stat-label">หนังสือทั้งหมด</div>
           </button>
+
           <button type="button" class="stat-box" data-filter="available">
             <div class="stat-num ok" id="statAvailable">18</div>
             <div class="stat-label">หนังสือว่าง</div>
           </button>
+
           <button type="button" class="stat-box" data-filter="borrowed">
             <div class="stat-num busy" id="statBorrowed">2</div>
             <div class="stat-label">ถูกยืมแล้ว</div>
           </button>
+
         </div>
       </div>
+
       <div id="bookContainer"></div>
     </main>
   </div>
+
   <script>
     (function () {
+
       const STORAGE_KEY = "auto_library_db_v3";
       const SESSION_KEY = "auto_library_session_v2";
+
+      // ข้อมูลหนังสือเริ่มต้น 20 เล่ม
       const defaultBooks = [
         { code: "B001", series: "เรื่องที่ 1: พื้นฐานการเขียนเว็บยุคใหม่", title: "เล่ม 1: โครงสร้างเอกสาร HTML5", author: "วิชัย พัฒนากุล", category: "เทคโนโลยีเว็บ", status: "available" },
         { code: "B002", series: "เรื่องที่ 1: พื้นฐานการเขียนเว็บยุคใหม่", title: "เล่ม 2: การใช้แท็กเชิงความหมาย", author: "วิชัย พัฒนากุล", category: "เทคโนโลยีเว็บ", status: "available" },
         { code: "B003", series: "เรื่องที่ 1: พื้นฐานการเขียนเว็บยุคใหม่", title: "เล่ม 3: การจัดเลย์เอาต์ด้วย Flexbox", author: "วิชัย พัฒนากุล", category: "เทคโนโลยีเว็บ", status: "available" },
         { code: "B004", series: "เรื่องที่ 1: พื้นฐานการเขียนเว็บยุคใหม่", title: "เล่ม 4: การจัดกริดด้วย CSS Grid", author: "วิชัย พัฒนากุล", category: "เทคโนโลยีเว็บ", status: "available" },
         { code: "B005", series: "เรื่องที่ 1: พื้นฐานการเขียนเว็บยุคใหม่", title: "เล่ม 5: การออกแบบรองรับมือถือ", author: "วิชัย พัฒนากุล", category: "เทคโนโลยีเว็บ", status: "available" },
+
         { code: "B006", series: "เรื่องที่ 2: ฐานข้อมูลเชิงสัมพันธ์และการออกแบบ", title: "เล่ม 1: แนวคิดฐานข้อมูลและ DBMS", author: "อารีย์ ศรีสุข", category: "ฐานข้อมูล", status: "available" },
         { code: "B007", series: "เรื่องที่ 2: ฐานข้อมูลเชิงสัมพันธ์และการออกแบบ", title: "เล่ม 2: การเขียนแผนภาพ ER Diagram", author: "อารีย์ ศรีสุข", category: "ฐานข้อมูล", status: "borrowed" },
         { code: "B008", series: "เรื่องที่ 2: ฐานข้อมูลเชิงสัมพันธ์และการออกแบบ", title: "เล่ม 3: คีย์หลักและคีย์นอก", author: "อารีย์ ศรีสุข", category: "ฐานข้อมูล", status: "available" },
         { code: "B009", series: "เรื่องที่ 2: ฐานข้อมูลเชิงสัมพันธ์และการออกแบบ", title: "เล่ม 4: การทำ Normalization 1NF-3NF", author: "อารีย์ ศรีสุข", category: "ฐานข้อมูล", status: "available" },
         { code: "B010", series: "เรื่องที่ 2: ฐานข้อมูลเชิงสัมพันธ์และการออกแบบ", title: "เล่ม 5: คำสั่ง SQL และการ JOIN ตาราง", author: "อารีย์ ศรีสุข", category: "ฐานข้อมูล", status: "available" },
+
         { code: "B011", series: "เรื่องที่ 3: การเขียนโปรแกรมเชิงวัตถุ", title: "เล่ม 1: คลาสและออบเจกต์เบื้องต้น", author: "ธนากร วิทยา", category: "การเขียนโปรแกรม", status: "available" },
         { code: "B012", series: "เรื่องที่ 3: การเขียนโปรแกรมเชิงวัตถุ", title: "เล่ม 2: คอนสตรักเตอร์และค่าเริ่มต้น", author: "ธนากร วิทยา", category: "การเขียนโปรแกรม", status: "available" },
         { code: "B013", series: "เรื่องที่ 3: การเขียนโปรแกรมเชิงวัตถุ", title: "เล่ม 3: การห่อหุ้มข้อมูล Encapsulation", author: "ธนากร วิทยา", category: "การเขียนโปรแกรม", status: "available" },
         { code: "B014", series: "เรื่องที่ 3: การเขียนโปรแกรมเชิงวัตถุ", title: "เล่ม 4: การสืบทอด Inheritance", author: "ธนากร วิทยา", category: "การเขียนโปรแกรม", status: "borrowed" },
         { code: "B015", series: "เรื่องที่ 3: การเขียนโปรแกรมเชิงวัตถุ", title: "เล่ม 5: พหุสัณฐาน Polymorphism", author: "ธนากร วิทยา", category: "การเขียนโปรแกรม", status: "available" },
+
         { code: "B016", series: "เรื่องที่ 4: การวิเคราะห์และออกแบบระบบ", title: "เล่ม 1: วงจรการพัฒนาระบบ SDLC", author: "นภา เก่งกาจ", category: "วิศวกรรมซอฟต์แวร์", status: "available" },
         { code: "B017", series: "เรื่องที่ 4: การวิเคราะห์และออกแบบระบบ", title: "เล่ม 2: การเก็บความต้องการผู้ใช้", author: "นภา เก่งกาจ", category: "วิศวกรรมซอฟต์แวร์", status: "available" },
-{ code: "B018", series: "เรื่องที่ 4: การวิเคราะห์และออกแบบระบบ", title: "เล่ม 3: การเขียน Use Case Diagram", author: "นภา เก่งกาจ", category: "วิศวกรรมซอฟต์แวร์", status: "available" },
-{ code: "B019", series: "เรื่องที่ 4: การวิเคราะห์และออกแบบระบบ", title: "เล่ม 4: การออกแบบหน้าจอ Wireframe", author: "นภา เก่งกาจ", category: "วิศวกรรมซอฟต์แวร์", status: "available" },
-{ code: "B020", series: "เรื่องที่ 4: การวิเคราะห์และออกแบบระบบ", title: "เล่ม 5: การทดสอบระบบก่อนใช้งานจริง", author: "นภา เก่งกาจ", category: "วิศวกรรมซอฟต์แวร์", status: "available" }
-];
-let activeFilter = "all";
-const alertBox = document.getElementById("alertBox");
-const userStatusText = document.getElementById("userStatusText");
-const logoutBtn = document.getElementById("logoutBtn");
-const statTotal = document.getElementById("statTotal");
-const statAvailable = document.getElementById("statAvailable");
-const statBorrowed = document.getElementById("statBorrowed");
-const bookContainer = document.getElementById("bookContainer");
-const filterButtons = Array.from(document.querySelectorAll(".stat-box"));
-function safeReadJson(key) {
-try {
-const raw = localStorage.getItem(key);
-return raw ? JSON.parse(raw) : null;
-} catch (err) {
-return null;
-}
-}
-function safeWriteJson(key, value) {
-try {
-localStorage.setItem(key, JSON.stringify(value));
-} catch (err) {
-showAlert("ไม่สามารถบันทึกข้อมูลลงเบราว์เซอร์ได้", true);
-}
-}
-function loadDb() {
-const stored = safeReadJson(STORAGE_KEY);
-if (stored && Array.isArray(stored.books) && stored.books.length > 0) {
-if (!Array.isArray(stored.history)) {
-stored.history = [];
-}
-return stored;
-}
-const initial = {
-books: defaultBooks.map(function (b) {
-return Object.assign({}, b);
-}),
-history: []
-};
-safeWriteJson(STORAGE_KEY, initial);
-return initial;
-}
-function loadSession() {
-return safeReadJson(SESSION_KEY);
-}
-function showAlert(message, isError) {
-alertBox.textContent = message;
-alertBox.className = "alert " + (isError ? "alert-err" : "alert-ok");
-}
-function createEl(tag, className, text) {
-const el = document.createElement(tag);
-if (className) {
-el.className = className;
-}
-if (text !== undefined) {
-el.textContent = text;
-}
-return el;
-}
-function toggleBookStatus(code) {
-const db = loadDb();
-const book = db.books.find(function (item) {
-return item.code === code;
-});
-if (!book) {
-showAlert("ไม่พบข้อมูลหนังสือรหัส " + code, true);
-return;
-}
-const session = loadSession();
-const actor = (session && (session.name || session.email || session.user)) || "ผู้ใช้งานทั่วไป";
-const today = new Date().toISOString().slice(0, 10);
-if (book.status === "available") {
-book.status = "borrowed";
-book.borrowedBy = actor;
-db.history.unshift({
-code: book.code,
-title: book.series + " - " + book.title,
-user: actor,
-action: "ยืม",
-date: today
-});
-showAlert('ยืม "' + book.title + '" เรียบร้อยแล้ว', false);
-} else {
-book.status = "available";
-book.borrowedBy = "";
-db.history.unshift({
-code: book.code,
-title: book.series + " - " + book.title,
-user: actor,
-action: "คืน",
-date: today
-});
-showAlert('คืน "' + book.title + '" เรียบร้อยแล้ว', false);
-}
-safeWriteJson(STORAGE_KEY, db);
-render();
-}
-function render() {
-const db = loadDb();
-const session = loadSession();
-if (session && (session.name || session.email || session.user)) {
-userStatusText.textContent = "ผู้ใช้: " + (session.name || session.email || session.user);
-} else {
-userStatusText.textContent = "ผู้ใช้งานทั่วไป (4 เรื่อง " + db.books.length + " เล่ม)";
-}
-const total = db.books.length;
-const available = db.books.filter(function (b) {
-return b.status === "available";
-}).length;
-const borrowed = total - available;
-statTotal.textContent = String(total);
-statAvailable.textContent = String(available);
-statBorrowed.textContent = String(borrowed);
-const filtered = db.books.filter(function (book) {
-if (activeFilter === "available" && book.status !== "available") return false;
-if (activeFilter === "borrowed" && book.status !== "borrowed") return false;
-return true;
-});
-bookContainer.innerHTML = "";
-if (filtered.length === 0) {
-const emptyCard = createEl("div", "card");
-emptyCard.appendChild(createEl("p", "muted", "ไม่มีหนังสือในสถานะที่เลือก"));
-bookContainer.appendChild(emptyCard);
-return;
-}
-const groups = new Map();
-filtered.forEach(function (book) {
-if (!groups.has(book.series)) {
-groups.set(book.series, []);
-}
-groups.get(book.series).push(book);
-});
-groups.forEach(function (booksInSeries, seriesName) {
-const first = booksInSeries[0];
-const card = createEl("section", "story-card");
-const topRow = createEl("div", "row-between");
-const info = createEl("div");
-info.appendChild(createEl("h3", "story-title", seriesName));
-info.appendChild(
-createEl(
-"div",
-"muted",
-"ผู้แต่ง: " + first.author + " | หมวดหมู่: " + first.category + " | แสดง " + booksInSeries.length + " เล่ม"
-)
-);
-topRow.appendChild(info);
-card.appendChild(topRow);
-const volumesBox = createEl("div", "volumes-box");
-booksInSeries.forEach(function (book) {
-const isAvailable = book.status === "available";
-const item = createEl("div", "volume-item");
-const coverClass = book.category === "เทคโนโลยีเว็บ" ? "web"
-  : book.category === "ฐานข้อมูล" ? "database"
-  : book.category === "การเขียนโปรแกรม" ? "programming" : "system";
-const cover = createEl("div", "book-cover " + coverClass);
-cover.setAttribute("aria-label", "ภาพปกหนังสือ " + book.title);
-cover.appendChild(createEl("div", "cover-label", book.category));
-cover.appendChild(createEl("div", "cover-mark", book.code.slice(-3)));
-const volumeContent = createEl("div", "volume-content");
-volumeContent.appendChild(createEl("div", "volume-name", book.title));
-volumeContent.appendChild(createEl("div", "muted", "รหัส: " + book.code));
-const volumeMain = createEl("div", "volume-main");
-volumeMain.appendChild(cover);
-volumeMain.appendChild(volumeContent);
-const volActions = createEl("div", "volume-actions");
-volActions.appendChild(
-createEl(
-"span",
-"badge " + (isAvailable ? "badge-available" : "badge-borrowed"),
-isAvailable ? "ว่าง" : "ถูกยืม"
-)
-);
-const statusBtn = createEl(
-"button",
-isAvailable ? "btn-primary" : "btn-success",
-isAvailable ? "ยืม" : "คืน"
-);
-statusBtn.type = "button";
-statusBtn.dataset.action = "toggle-status";
-statusBtn.dataset.code = book.code;
-volActions.appendChild(statusBtn);
-item.appendChild(volumeMain);
-item.appendChild(volActions);
-volumesBox.appendChild(item);
-});
-card.appendChild(volumesBox);
-bookContainer.appendChild(card);
-});
-}
-logoutBtn.addEventListener("click", function () {
-try {
-localStorage.removeItem(SESSION_KEY);
-} catch (err) {}
-window.location.href = "index.html";
-});
-filterButtons.forEach(function (btn) {
-btn.addEventListener("click", function () {
-activeFilter = btn.dataset.filter || "all";
-filterButtons.forEach(function (el) {
-el.classList.toggle("active", el === btn);
-});
-render();
-});
-});
-bookContainer.addEventListener("click", function (event) {
-const target = event.target.closest("button[data-action]");
-if (!target) return;
-if (target.dataset.action === "toggle-status") {
-toggleBookStatus(target.dataset.code);
-}
-});
-render();
-})();
+        { code: "B018", series: "เรื่องที่ 4: การวิเคราะห์และออกแบบระบบ", title: "เล่ม 3: การเขียน Use Case Diagram", author: "นภา เก่งกาจ", category: "วิศวกรรมซอฟต์แวร์", status: "available" },
+        { code: "B019", series: "เรื่องที่ 4: การวิเคราะห์และออกแบบระบบ", title: "เล่ม 4: การออกแบบหน้าจอ Wireframe", author: "นภา เก่งกาจ", category: "วิศวกรรมซอฟต์แวร์", status: "available" },
+        { code: "B020", series: "เรื่องที่ 4: การวิเคราะห์และออกแบบระบบ", title: "เล่ม 5: การทดสอบระบบก่อนใช้งานจริง", author: "นภา เก่งกาจ", category: "วิศวกรรมซอฟต์แวร์", status: "available" }
+      ];
+
+      let activeFilter = "all";
+
+      const alertBox = document.getElementById("alertBox");
+      const userStatusText = document.getElementById("userStatusText");
+      const logoutBtn = document.getElementById("logoutBtn");
+
+      const statTotal = document.getElementById("statTotal");
+      const statAvailable = document.getElementById("statAvailable");
+      const statBorrowed = document.getElementById("statBorrowed");
+
+      const bookContainer = document.getElementById("bookContainer");
+      const filterButtons = Array.from(
+        document.querySelectorAll(".stat-box")
+      );
+
+      // อ่านข้อมูล JSON อย่างปลอดภัย
+      function safeReadJson(key) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : null;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      // บันทึกข้อมูล JSON
+      function safeWriteJson(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (err) {
+          showAlert("ไม่สามารถบันทึกข้อมูลลงเบราว์เซอร์ได้", true);
+        }
+      }
+
+      // โหลดฐานข้อมูล
+      function loadDb() {
+        const stored = safeReadJson(STORAGE_KEY);
+
+        if (
+          stored &&
+          Array.isArray(stored.books) &&
+          stored.books.length > 0
+        ) {
+          if (!Array.isArray(stored.history)) {
+            stored.history = [];
+          }
+
+          return stored;
+        }
+
+        const initial = {
+          books: defaultBooks.map(function (b) {
+            return Object.assign({}, b);
+          }),
+          history: []
+        };
+
+        safeWriteJson(STORAGE_KEY, initial);
+
+        return initial;
+      }
+
+      // โหลดข้อมูลผู้ใช้งาน
+      function loadSession() {
+        return safeReadJson(SESSION_KEY);
+      }
+
+      // แสดงข้อความแจ้งเตือน
+      function showAlert(message, isError) {
+        alertBox.textContent = message;
+
+        alertBox.className =
+          "alert " + (isError ? "alert-err" : "alert-ok");
+      }
+
+      // สร้าง Element
+      function createEl(tag, className, text) {
+        const el = document.createElement(tag);
+
+        if (className) {
+          el.className = className;
+        }
+
+        if (text !== undefined) {
+          el.textContent = text;
+        }
+
+        return el;
+      }
+
+      // ฟังก์ชันยืมและคืนหนังสือ
+      function toggleBookStatus(code) {
+        const db = loadDb();
+
+        const book = db.books.find(function (item) {
+          return item.code === code;
+        });
+
+        if (!book) {
+          showAlert("ไม่พบข้อมูลหนังสือรหัส " + code, true);
+          return;
+        }
+
+        const session = loadSession();
+
+        const actor =
+          (session &&
+            (session.name || session.email || session.user)) ||
+          "ผู้ใช้งานทั่วไป";
+
+        const today = new Date().toISOString().slice(0, 10);
+
+        if (book.status === "available") {
+
+          book.status = "borrowed";
+          book.borrowedBy = actor;
+
+          db.history.unshift({
+            code: book.code,
+            title: book.series + " - " + book.title,
+            user: actor,
+            action: "ยืม",
+            date: today
+          });
+
+          showAlert(
+            'ยืม "' + book.title + '" เรียบร้อยแล้ว',
+            false
+          );
+
+        } else {
+
+          book.status = "available";
+          book.borrowedBy = "";
+
+          db.history.unshift({
+            code: book.code,
+            title: book.series + " - " + book.title,
+            user: actor,
+            action: "คืน",
+            date: today
+          });
+
+          showAlert(
+            'คืน "' + book.title + '" เรียบร้อยแล้ว',
+            false
+          );
+        }
+
+        safeWriteJson(STORAGE_KEY, db);
+
+        render();
+      }
+
+      // แสดงข้อมูลหนังสือ
+      function render() {
+        const db = loadDb();
+        const session = loadSession();
+
+        if (
+          session &&
+          (session.name || session.email || session.user)
+        ) {
+          userStatusText.textContent =
+            "ผู้ใช้: " +
+            (session.name || session.email || session.user);
+        } else {
+          userStatusText.textContent =
+            "ผู้ใช้งานทั่วไป (4 เรื่อง " +
+            db.books.length +
+            " เล่ม)";
+        }
+
+        // คำนวณจำนวนหนังสือ
+        const total = db.books.length;
+
+        const available = db.books.filter(function (b) {
+          return b.status === "available";
+        }).length;
+
+        const borrowed = total - available;
+
+        statTotal.textContent = String(total);
+        statAvailable.textContent = String(available);
+        statBorrowed.textContent = String(borrowed);
+
+        // กรองหนังสือตามสถานะ
+        const filtered = db.books.filter(function (book) {
+
+          if (
+            activeFilter === "available" &&
+            book.status !== "available"
+          ) {
+            return false;
+          }
+
+          if (
+            activeFilter === "borrowed" &&
+            book.status !== "borrowed"
+          ) {
+            return false;
+          }
+
+          return true;
+        });
+
+        bookContainer.innerHTML = "";
+
+        if (filtered.length === 0) {
+          const emptyCard = createEl("div", "card");
+
+          emptyCard.appendChild(
+            createEl(
+              "p",
+              "muted",
+              "ไม่มีหนังสือในสถานะที่เลือก"
+            )
+          );
+
+          bookContainer.appendChild(emptyCard);
+
+          return;
+        }
+
+        // จัดกลุ่มหนังสือตามเรื่อง
+        const groups = new Map();
+
+        filtered.forEach(function (book) {
+
+          if (!groups.has(book.series)) {
+            groups.set(book.series, []);
+          }
+
+          groups.get(book.series).push(book);
+        });
+
+        groups.forEach(function (booksInSeries, seriesName) {
+
+          const first = booksInSeries[0];
+
+          const card = createEl("section", "story-card");
+          const topRow = createEl("div", "row-between");
+          const info = createEl("div");
+
+          info.appendChild(
+            createEl("h3", "story-title", seriesName)
+          );
+
+          info.appendChild(
+            createEl(
+              "div",
+              "muted",
+              "ผู้แต่ง: " +
+                first.author +
+                " | หมวดหมู่: " +
+                first.category +
+                " | แสดง " +
+                booksInSeries.length +
+                " เล่ม"
+            )
+          );
+
+          topRow.appendChild(info);
+          card.appendChild(topRow);
+
+          const volumesBox = createEl("div", "volumes-box");
+
+          booksInSeries.forEach(function (book) {
+
+            const isAvailable = book.status === "available";
+
+            const item = createEl("div", "volume-item");
+
+            // กำหนดสีปกหนังสือ
+            const coverClass =
+              book.category === "เทคโนโลยีเว็บ"
+                ? "web"
+                : book.category === "ฐานข้อมูล"
+                ? "database"
+                : book.category === "การเขียนโปรแกรม"
+                ? "programming"
+                : "system";
+
+            // สร้างปกหนังสือ
+            const cover = createEl(
+              "div",
+              "book-cover " + coverClass
+            );
+
+            cover.setAttribute(
+              "aria-label",
+              "ภาพปกหนังสือ " + book.title
+            );
+
+            cover.appendChild(
+              createEl("div", "cover-label", book.category)
+            );
+
+            cover.appendChild(
+              createEl("div", "cover-mark", book.code.slice(-3))
+            );
+
+            // ข้อมูลหนังสือ
+            const volumeContent = createEl("div", "volume-content");
+
+            volumeContent.appendChild(
+              createEl("div", "volume-name", book.title)
+            );
+
+            volumeContent.appendChild(
+              createEl("div", "muted", "รหัส: " + book.code)
+            );
+
+            const volumeMain = createEl("div", "volume-main");
+
+            volumeMain.appendChild(cover);
+            volumeMain.appendChild(volumeContent);
+
+            // ปุ่มยืมและคืน
+            const volActions = createEl("div", "volume-actions");
+
+            volActions.appendChild(
+              createEl(
+                "span",
+                "badge " +
+                  (isAvailable
+                    ? "badge-available"
+                    : "badge-borrowed"),
+                isAvailable ? "ว่าง" : "ถูกยืม"
+              )
+            );
+
+            const statusBtn = createEl(
+              "button",
+              isAvailable ? "btn-primary" : "btn-success",
+              isAvailable ? "ยืม" : "คืน"
+            );
+
+            statusBtn.type = "button";
+            statusBtn.dataset.action = "toggle-status";
+            statusBtn.dataset.code = book.code;
+
+            volActions.appendChild(statusBtn);
+
+            item.appendChild(volumeMain);
+            item.appendChild(volActions);
+
+            volumesBox.appendChild(item);
+          });
+
+          card.appendChild(volumesBox);
+
+          bookContainer.appendChild(card);
+        });
+      }
+
+      // ปุ่มออกจากระบบ
+      logoutBtn.addEventListener("click", function () {
+
+        try {
+          localStorage.removeItem(SESSION_KEY);
+        } catch (err) {}
+
+        window.location.href = "index.html";
+      });
+
+      // ปุ่มกรองหนังสือ
+      filterButtons.forEach(function (btn) {
+
+        btn.addEventListener("click", function () {
+
+          activeFilter = btn.dataset.filter || "all";
+
+          filterButtons.forEach(function (el) {
+            el.classList.toggle("active", el === btn);
+          });
+
+          render();
+        });
+      });
+
+      // คลิกปุ่มยืมและคืนหนังสือ
+      bookContainer.addEventListener("click", function (event) {
+
+        const target = event.target.closest(
+          "button[data-action]"
+        );
+
+        if (!target) return;
+
+        if (target.dataset.action === "toggle-status") {
+          toggleBookStatus(target.dataset.code);
+        }
+      });
+
+      // ตรวจสอบการเปลี่ยนแปลงข้อมูลจากแท็บอื่น
+      window.addEventListener("storage", function (event) {
+
+        if (
+          event.key === STORAGE_KEY ||
+          event.key === null
+        ) {
+          render();
+        }
+      });
+
+      // เริ่มต้นแสดงผลหน้าเว็บ
+      render();
+
+    })();
   </script>
 </body>
 </html>
