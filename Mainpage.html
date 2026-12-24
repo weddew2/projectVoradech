@@ -186,9 +186,37 @@
       align-items: center;
       gap: 8px;
     }
-    .volume-info {
+    .volume-item { align-items: center; }
+    .volume-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       min-width: 0;
+      flex: 1;
     }
+    .volume-content { min-width: 0; }
+    .book-cover {
+      width: 54px;
+      min-width: 54px;
+      height: 72px;
+      border-radius: 4px 7px 7px 4px;
+      padding: 7px 5px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #fff;
+      overflow: hidden;
+      box-shadow: 2px 3px 5px rgba(15, 23, 42, 0.22);
+      border-left: 4px solid rgba(0, 0, 0, 0.22);
+      background: linear-gradient(145deg, #2563eb, #1e3a8a);
+    }
+    .book-cover.web { background: linear-gradient(145deg, #0ea5e9, #1e40af); }
+    .book-cover.database { background: linear-gradient(145deg, #8b5cf6, #4c1d95); }
+    .book-cover.programming { background: linear-gradient(145deg, #0f766e, #064e3b); }
+    .book-cover.system { background: linear-gradient(145deg, #ea580c, #9a3412); }
+    .cover-label { font-size: 8px; line-height: 1.15; font-weight: 700; }
+    .cover-mark { font-size: 17px; line-height: 1; font-weight: 800; text-align: center; }
+    .volume-info { min-width: 0; }
     .volume-name {
       font-size: 13px;
       font-weight: 700;
@@ -446,9 +474,19 @@ const volumesBox = createEl("div", "volumes-box");
 booksInSeries.forEach(function (book) {
 const isAvailable = book.status === "available";
 const item = createEl("div", "volume-item");
-const volInfo = createEl("div", "volume-info");
-volInfo.appendChild(createEl("div", "volume-name", book.title));
-volInfo.appendChild(createEl("div", "muted", "รหัส: " + book.code));
+const coverClass = book.category === "เทคโนโลยีเว็บ" ? "web"
+  : book.category === "ฐานข้อมูล" ? "database"
+  : book.category === "การเขียนโปรแกรม" ? "programming" : "system";
+const cover = createEl("div", "book-cover " + coverClass);
+cover.setAttribute("aria-label", "ภาพปกหนังสือ " + book.title);
+cover.appendChild(createEl("div", "cover-label", book.category));
+cover.appendChild(createEl("div", "cover-mark", book.code.slice(-3)));
+const volumeContent = createEl("div", "volume-content");
+volumeContent.appendChild(createEl("div", "volume-name", book.title));
+volumeContent.appendChild(createEl("div", "muted", "รหัส: " + book.code));
+const volumeMain = createEl("div", "volume-main");
+volumeMain.appendChild(cover);
+volumeMain.appendChild(volumeContent);
 const volActions = createEl("div", "volume-actions");
 volActions.appendChild(
 createEl(
@@ -466,7 +504,7 @@ statusBtn.type = "button";
 statusBtn.dataset.action = "toggle-status";
 statusBtn.dataset.code = book.code;
 volActions.appendChild(statusBtn);
-item.appendChild(volInfo);
+item.appendChild(volumeMain);
 item.appendChild(volActions);
 volumesBox.appendChild(item);
 });
