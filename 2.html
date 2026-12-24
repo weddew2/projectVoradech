@@ -163,6 +163,8 @@
       display: none !important;
     }
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
 </head>
 
 <body>
@@ -183,18 +185,18 @@
         <h2>การเข้าสู่ระบบของผู้ดูแลระบบ</h2>
 
         <p class="muted">
-          กรอกชื่อผู้ใช้และรหัสผ่านผู้ดูแลระบบให้ครบทุกช่อง
+          กรอกอีเมลและรหัสผ่านของบัญชีผู้ดูแลระบบ
           เพื่อเข้าสู่หน้าหลักของผู้ดูแลระบบ
         </p>
 
         <form id="adminLoginForm" novalidate>
 
-          <label for="adminUser">ชื่อผู้ใช้ผู้ดูแลระบบ</label>
+          <label for="adminUser">อีเมลผู้ดูแลระบบ</label>
           <input
             type="text"
             id="adminUser"
-            value="admin"
-            placeholder="admin"
+            type="email"
+            placeholder="admin@example.com"
             autocomplete="username"
             required
           />
@@ -219,91 +221,25 @@
           ย้อนกลับไปหน้าหลัก
         </a>
 
-        <p class="muted" style="margin-top:12px; margin-bottom:0;">
-          บัญชีผู้ดูแลระบบ: admin / รหัสผ่าน admin123
-        </p>
-
       </div>
     </main>
   </div>
 
   <script>
-    (function () {
-      "use strict";
-
-      // ใช้ Session Key เดียวกับหน้าผู้ใช้งาน
-      const SESSION_KEY = "auto_library_session_v2";
-
-      const form = document.getElementById("adminLoginForm");
-      const alertBox = document.getElementById("alertBox");
-
-      function showAlert(message, isError) {
-        alertBox.textContent = message;
-        alertBox.className =
-          "alert " + (isError ? "alert-err" : "alert-ok");
-      }
-
-      form.addEventListener("submit", function (event) {
-
-        event.preventDefault();
-
-        const user =
-          document.getElementById("adminUser").value.trim();
-
-        const pass =
-          document.getElementById("adminPass").value;
-
-        if (!user || !pass) {
-          showAlert(
-            "กรุณากรอกชื่อผู้ใช้และรหัสผ่านให้ครบทุกช่อง",
-            true
-          );
-          return;
-        }
-
-        if (user !== "admin" || pass !== "admin123") {
-          showAlert(
-            "ชื่อผู้ใช้หรือรหัสผ่านผู้ดูแลระบบไม่ถูกต้อง",
-            true
-          );
-          return;
-        }
-
-        try {
-
-          // บันทึกสถานะผู้ดูแลระบบ
-          localStorage.setItem(
-            SESSION_KEY,
-            JSON.stringify({
-              role: "admin",
-              name: "ผู้ดูแลระบบ (admin)",
-              email: "admin@library.local",
-              loginAt: new Date().toLocaleString("th-TH")
-            })
-          );
-
-        } catch (error) {
-
-          showAlert(
-            "ไม่สามารถบันทึกสถานะเข้าสู่ระบบได้",
-            true
-          );
-
-          return;
-        }
-
-        showAlert(
-          "เข้าสู่ระบบผู้ดูแลระบบสำเร็จ กำลังเข้าสู่หน้าหลัก...",
-          false
-        );
-
-        window.setTimeout(function () {
-          window.location.href = "adminMainpage.html";
-        }, 400);
-
-      });
-
-    })();
+(async function(){
+ const supabase=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY);
+ const form=document.getElementById('adminLoginForm'), alertBox=document.getElementById('alertBox');
+ function showAlert(m,e){alertBox.textContent=m;alertBox.className='alert '+(e?'alert-err':'alert-ok');}
+ form.addEventListener('submit',async function(ev){ev.preventDefault();
+  const email=document.getElementById('adminUser').value.trim().toLowerCase(); const password=document.getElementById('adminPass').value;
+  if(!email||!password)return showAlert('กรุณากรอกอีเมลและรหัสผ่าน',true);
+  const {data,error}=await supabase.auth.signInWithPassword({email,password});
+  if(error)return showAlert('เข้าสู่ระบบไม่สำเร็จ: '+error.message,true);
+  const {data:profile,error:pe}=await supabase.from('profiles').select('role').eq('id',data.user.id).single();
+  if(pe||!profile||profile.role!=='admin'){await supabase.auth.signOut();return showAlert('บัญชีนี้ยังไม่มีสิทธิ์ผู้ดูแลระบบ',true);}
+  showAlert('เข้าสู่ระบบผู้ดูแลระบบสำเร็จ กำลังเข้าสู่หน้าหลัก...');setTimeout(()=>location.href='adminMainpage.html',500);
+ });
+})();
   </script>
 </body>
 </html>

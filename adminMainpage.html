@@ -382,6 +382,8 @@
       display: none !important;
     }
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
 </head>
 <body>
   <div class="app">
@@ -439,295 +441,78 @@
   </div>
 
   <script>
-    (function () {
-      const STORAGE_KEY = "auto_library_db_v3";
-      const SESSION_KEY = "auto_library_session_v2";
+(async function(){
+ const supabase=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY);
+ const alertBox=document.getElementById('alertBox'); const bookContainer=document.getElementById('bookContainer');
+ const logoutBtn=document.getElementById('logoutBtn'); const filterButtons=[...document.querySelectorAll('.stat-box')];
+ const statTotal=document.getElementById('statTotal'), statAvailable=document.getElementById('statAvailable'), statBorrowed=document.getElementById('statBorrowed');
+ let activeFilter='all', books=[], loans=[], profile=null, user=null;
+ function alertMsg(m,err){alertBox.textContent=m;alertBox.className='alert '+(err?'alert-err':'alert-ok');}
+ function el(tag,cls,txt){const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x;}
+ function esc(s){return String(s??'');}
+ async function init(){
+  const {data:{user:u},error}=await supabase.auth.getUser();
+  if(error||!u){location.href='index.html';return false;} user=u;
+  const {data:p,error:pe}=await supabase.from('profiles').select('*').eq('id',u.id).single();
+  if(pe||!p){alertMsg('ไม่พบโปรไฟล์ผู้ใช้ กรุณาติดต่อผู้ดูแลระบบ',true);return false;} profile=p;
+  return true;
+ }
+ async function loadData(){
+  const {data:b,error:be}=await supabase.from('books').select('*').order('id');
+  if(be){alertMsg('โหลดหนังสือไม่สำเร็จ: '+be.message,true);return;}
+  books=b||[];
+  let q=supabase.from('borrow_records').select('*').eq('status','borrowed');
+  if(profile.role!=='admin')q=q.eq('user_id',user.id);
+  const {data:l,error:le}=await q.order('created_at',{ascending:false});
+  if(le){alertMsg('โหลดรายการยืมไม่สำเร็จ: '+le.message,true);return;} loans=l||[];
+  let names={};
+  if(profile.role==='admin'&&loans.length){const ids=[...new Set(loans.map(x=>x.user_id))];const {data:ps}=await supabase.from('profiles').select('id,full_name').in('id',ids);(ps||[]).forEach(x=>names[x.id]=x.full_name);}
+  books=books.map(b=>{const loan=loans.find(x=>x.book_id===b.id);return {...b,code:b.code||('B'+String(b.id).padStart(3,'0')),series:b.series||b.category||'หนังสือทั่วไป',status:Number(b.available_copies)>0?'available':'borrowed',borrowId:loan?.id,borrowedBy:loan?(names[loan.user_id]|| (loan.user_id===user.id?profile.full_name:'มีผู้ยืม')):''};});
+ }
+ function render(){
+  const total=books.reduce((s,b)=>s+Number(b.total_copies||0),0), available=books.reduce((s,b)=>s+Number(b.available_copies||0),0);
+  statTotal.textContent=String(total);statAvailable.textContent=String(available);statBorrowed.textContent=String(total-available);
+  bookContainer.innerHTML='';
+  let filtered=books.filter(b=>activeFilter==='all'||(activeFilter==='available'?Number(b.available_copies)>0:Number(b.available_copies)<Number(b.total_copies)));
+  if(!filtered.length){bookContainer.appendChild(el('div','card','ไม่มีหนังสือในสถานะที่เลือก'));return;}
+  const groups=new Map();filtered.forEach(b=>{if(!groups.has(b.series))groups.set(b.series,[]);groups.get(b.series).push(b);});
+  groups.forEach((items,series)=>{
+   const first=items[0],card=el('section','story-card'),top=el('div','row-between'),info=el('div');
+   info.appendChild(el('h3','story-title',series));info.appendChild(el('div','muted','ผู้แต่ง: '+esc(first.author)+' | หมวดหมู่: '+esc(first.category)+' ('+items.length+' รายการ)'));top.appendChild(info);card.appendChild(top);
+   const volumes=el('div','volumes-box');
+   items.forEach(b=>{
+    const item=el('div','volume-item'),coverClass=b.category==='เทคโนโลยีเว็บ'?'web':b.category==='ฐานข้อมูล'?'database':b.category==='การเขียนโปรแกรม'?'programming':'system';
+    const cover=el('div','book-cover '+coverClass);cover.appendChild(el('div','cover-label',b.category||'หนังสือ'));cover.appendChild(el('div','cover-mark',b.code.slice(-3)));
+    const content=el('div','volume-content');content.appendChild(el('div','volume-name',b.title));content.appendChild(el('div','muted','รหัส: '+b.code));
+    if(b.borrowedBy)content.appendChild(el('div','borrower-tag','ผู้ยืม: '+b.borrowedBy));
+    const main=el('div','volume-main');main.append(cover,content);const actions=el('div','volume-actions');
+    const canBorrow=Number(b.available_copies)>0;actions.appendChild(el('span','badge '+(canBorrow?'badge-available':'badge-borrowed'),canBorrow?'ว่าง ('+b.available_copies+')':'ถูกยืม'));
+    const btn=el('button',canBorrow?'btn-primary':'btn-success',canBorrow?'บันทึกยืม':(b.borrowId?'บันทึกคืน':'ถูกยืมแล้ว'));btn.type='button';btn.dataset.action='toggle';btn.dataset.bookId=b.id;if(b.borrowId)btn.dataset.borrowId=b.borrowId;if(!canBorrow&&!b.borrowId&&profile.role!=='admin')btn.disabled=true;
+    actions.appendChild(btn);item.append(main,actions);volumes.appendChild(item);
+   });card.appendChild(volumes);bookContainer.appendChild(card);
+  });
+ }
+ async function toggle(bookId,borrowId){
+  const b=books.find(x=>String(x.id)===String(bookId));if(!b)return;
+  let result;
+  if(Number(b.available_copies)>0){const due=new Date();due.setDate(due.getDate()+14);const dueDate=due.toISOString().slice(0,10);result=await supabase.rpc('borrow_book',{p_book_id:Number(bookId),p_due_date:dueDate,p_quantity:1});}
+  else if(borrowId){result=await supabase.rpc('return_book',{p_borrow_id:Number(borrowId),p_note:'คืนผ่านหน้าเว็บไซต์'});}
+  else {alertMsg('หนังสือเล่มนี้ถูกยืมโดยผู้ใช้อื่น',true);return;}
+  if(result.error){alertMsg('ทำรายการไม่สำเร็จ: '+result.error.message,true);return;}
+  alertMsg(Number(b.available_copies)>0?'บันทึกการยืมเรียบร้อยแล้ว กำหนดคืนใน 14 วัน':'บันทึกการคืนเรียบร้อยแล้ว',false);
+  await loadData();render();
+ }
+ logoutBtn.addEventListener('click',async()=>{await supabase.auth.signOut();location.href='index.html';});
+ filterButtons.forEach(btn=>btn.addEventListener('click',()=>{activeFilter=btn.dataset.filter||'all';filterButtons.forEach(x=>x.classList.toggle('active',x===btn));render();}));
+ bookContainer.addEventListener('click',e=>{const btn=e.target.closest('button[data-action="toggle"]');if(btn)toggle(btn.dataset.bookId,btn.dataset.borrowId);});
+ if(!(await init()))return;
 
-      const defaultBooks = [
-
-
-
-
-
-{ code: "B001", series: "เรื่องที่ 1: พื้นฐานการเขียนเว็บยุคใหม่", title: "เล่ม 1: โครงสร้างเอกสาร HTML5", author: "วิชัย พัฒนากุล", category: "เทคโนโลยีเว็บ", status: "available", borrowedBy: "" },
-{ code: "B002", series: "เรื่องที่ 1: พื้นฐานการเขียนเว็บยุคใหม่", title: "เล่ม 2: การใช้แท็กเชิงความหมาย", author: "วิชัย พัฒนากุล", category: "เทคโนโลยีเว็บ", status: "available", borrowedBy: "" },
-{ code: "B003", series: "เรื่องที่ 1: พื้นฐานการเขียนเว็บยุคใหม่", title: "เล่ม 3: การจัดเลย์เอาต์ด้วย Flexbox", author: "วิชัย พัฒนากุล", category: "เทคโนโลยีเว็บ", status: "available", borrowedBy: "" },
-{ code: "B004", series: "เรื่องที่ 1: พื้นฐานการเขียนเว็บยุคใหม่", title: "เล่ม 4: การจัดกริดด้วย CSS Grid", author: "วิชัย พัฒนากุล", category: "เทคโนโลยีเว็บ", status: "available", borrowedBy: "" },
-{ code: "B005", series: "เรื่องที่ 1: พื้นฐานการเขียนเว็บยุคใหม่", title: "เล่ม 5: การออกแบบรองรับมือถือ", author: "วิชัย พัฒนากุล", category: "เทคโนโลยีเว็บ", status: "available", borrowedBy: "" },
-
-{ code: "B006", series: "เรื่องที่ 2: ฐานข้อมูลเชิงสัมพันธ์และการออกแบบ", title: "เล่ม 1: แนวคิดฐานข้อมูลและ DBMS", author: "อารีย์ ศรีสุข", category: "ฐานข้อมูล", status: "available", borrowedBy: "" },
-{ code: "B007", series: "เรื่องที่ 2: ฐานข้อมูลเชิงสัมพันธ์และการออกแบบ", title: "เล่ม 2: การเขียนแผนภาพ ER Diagram", author: "อารีย์ ศรีสุข", category: "ฐานข้อมูล", status: "borrowed", borrowedBy: "สมชาย ใจดี" },
-{ code: "B008", series: "เรื่องที่ 2: ฐานข้อมูลเชิงสัมพันธ์และการออกแบบ", title: "เล่ม 3: คีย์หลักและคีย์นอก", author: "อารีย์ ศรีสุข", category: "ฐานข้อมูล", status: "available", borrowedBy: "" },
-{ code: "B009", series: "เรื่องที่ 2: ฐานข้อมูลเชิงสัมพันธ์และการออกแบบ", title: "เล่ม 4: การทำ Normalization 1NF-3NF", author: "อารีย์ ศรีสุข", category: "ฐานข้อมูล", status: "available", borrowedBy: "" },
-{ code: "B010", series: "เรื่องที่ 2: ฐานข้อมูลเชิงสัมพันธ์และการออกแบบ", title: "เล่ม 5: คำสั่ง SQL และการ JOIN ตาราง", author: "อารีย์ ศรีสุข", category: "ฐานข้อมูล", status: "available", borrowedBy: "" },
-
-{ code: "B011", series: "เรื่องที่ 3: การเขียนโปรแกรมเชิงวัตถุ", title: "เล่ม 1: คลาสและออบเจกต์เบื้องต้น", author: "ธนากร วิทยา", category: "การเขียนโปรแกรม", status: "available", borrowedBy: "" },
-{ code: "B012", series: "เรื่องที่ 3: การเขียนโปรแกรมเชิงวัตถุ", title: "เล่ม 2: คอนสตรักเตอร์และค่าเริ่มต้น", author: "ธนากร วิทยา", category: "การเขียนโปรแกรม", status: "available", borrowedBy: "" },
-{ code: "B013", series: "เรื่องที่ 3: การเขียนโปรแกรมเชิงวัตถุ", title: "เล่ม 3: การห่อหุ้มข้อมูล Encapsulation", author: "ธนากร วิทยา", category: "การเขียนโปรแกรม", status: "available", borrowedBy: "" },
-{ code: "B014", series: "เรื่องที่ 3: การเขียนโปรแกรมเชิงวัตถุ", title: "เล่ม 4: การสืบทอด Inheritance", author: "ธนากร วิทยา", category: "การเขียนโปรแกรม", status: "borrowed", borrowedBy: "กิตติพงศ์ รักเรียน" },
-{ code: "B015", series: "เรื่องที่ 3: การเขียนโปรแกรมเชิงวัตถุ", title: "เล่ม 5: พหุสัณฐาน Polymorphism", author: "ธนากร วิทยา", category: "การเขียนโปรแกรม", status: "available", borrowedBy: "" },
-
-{ code: "B016", series: "เรื่องที่ 4: การวิเคราะห์และออกแบบระบบ", title: "เล่ม 1: วงจรการพัฒนาระบบ SDLC", author: "นภา เก่งกาจ", category: "วิศวกรรมซอฟต์แวร์", status: "available", borrowedBy: "" },
-{ code: "B017", series: "เรื่องที่ 4: การวิเคราะห์และออกแบบระบบ", title: "เล่ม 2: การเก็บความต้องการผู้ใช้", author: "นภา เก่งกาจ", category: "วิศวกรรมซอฟต์แวร์", status: "available", borrowedBy: "" },
-{ code: "B018", series: "เรื่องที่ 4: การวิเคราะห์และออกแบบระบบ", title: "เล่ม 3: การเขียน Use Case Diagram", author: "นภา เก่งกาจ", category: "วิศวกรรมซอฟต์แวร์", status: "available", borrowedBy: "" },
-{ code: "B019", series: "เรื่องที่ 4: การวิเคราะห์และออกแบบระบบ", title: "เล่ม 4: การออกแบบหน้าจอ Wireframe", author: "นภา เก่งกาจ", category: "วิศวกรรมซอฟต์แวร์", status: "available", borrowedBy: "" },
-{ code: "B020", series: "เรื่องที่ 4: การวิเคราะห์และออกแบบระบบ", title: "เล่ม 5: การทดสอบระบบก่อนใช้งานจริง", author: "นภา เก่งกาจ", category: "วิศวกรรมซอฟต์แวร์", status: "available", borrowedBy: "" }
-];
-
-let activeFilter = "all";
-
-const alertBox = document.getElementById("alertBox");
-const logoutBtn = document.getElementById("logoutBtn");
-const adminAvatar = document.getElementById("adminAvatar");
-const adminAccountName = document.getElementById("adminAccountName");
-const adminAccountEmail = document.getElementById("adminAccountEmail");
-const adminLoginTime = document.getElementById("adminLoginTime");
-const statTotal = document.getElementById("statTotal");
-const statAvailable = document.getElementById("statAvailable");
-const statBorrowed = document.getElementById("statBorrowed");
-const bookContainer = document.getElementById("bookContainer");
-const filterButtons = Array.from(document.querySelectorAll(".stat-box"));
-
-function safeReadJson(key) {
-try {
-const raw = localStorage.getItem(key);
-return raw ? JSON.parse(raw) : null;
-} catch (err) {
-return null;
-}
-}
-
-function safeWriteJson(key, value) {
-try {
-localStorage.setItem(key, JSON.stringify(value));
-} catch (err) {
-showAlert("ไม่สามารถบันทึกข้อมูลลงเบราว์เซอร์ได้", true);
-}
-}
-
-function loadDb() {
-const stored = safeReadJson(STORAGE_KEY);
-if (stored && Array.isArray(stored.books) && stored.books.length > 0) {
-if (!Array.isArray(stored.history)) {
-stored.history = [];
-}
-return stored;
-}
-const initial = {
-books: defaultBooks.map(function (b) { return Object.assign({}, b); }),
-history: []
-};
-safeWriteJson(STORAGE_KEY, initial);
-return initial;
-}
-
-function loadSession() {
-return safeReadJson(SESSION_KEY);
-}
-
-function showAlert(message, isError) {
-alertBox.textContent = message;
-alertBox.className = "alert " + (isError ? "alert-err" : "alert-ok");
-}
-
-function createEl(tag, className, text) {
-const el = document.createElement(tag);
-if (className) el.className = className;
-if (text !== undefined) el.textContent = text;
-return el;
-}
-
-function renderAdminInfo() {
-const session = loadSession();
-const name = (session && (session.name || session.user)) || "ผู้ดูแลระบบหลัก (admin)";
-const email = (session && session.email) || "admin";
-const loginAt = (session && session.loginAt) || new Date().toLocaleString("th-TH");
-
-adminAvatar.textContent = name.slice(0, 2).toUpperCase();
-adminAccountName.textContent = name;
-adminAccountEmail.textContent = "บัญชีผู้ใช้งาน: " + email;
-adminLoginTime.textContent = "เวลาเข้าใช้งาน: " + loginAt;
-}
-
-function toggleBookStatus(code) {
-const db = loadDb();
-const book = db.books.find(function (item) { return item.code === code; });
-if (!book) {
-showAlert("ไม่พบข้อมูลหนังสือรหัส " + code, true);
-return;
-}
-
-const session = loadSession();
-const adminActor = (session && (session.name || session.user)) || "ผู้ดูแลระบบ";
-const today = new Date().toISOString().slice(0, 10);
-
-if (book.status === "available") {
-book.status = "borrowed";
-book.borrowedBy = "บันทึกยืมโดย " + adminActor;
-db.history.unshift({
-code: book.code,
-title: book.series + " - " + book.title,
-user: adminActor,
-action: "ยืม (Admin)",
-date: today
-});
-showAlert('เปลี่ยนสถานะ "' + book.title + '" เป็น ถูกยืมแล้ว', false);
-} else {
-book.status = "available";
-book.borrowedBy = "";
-db.history.unshift({
-code: book.code,
-title: book.series + " - " + book.title,
-user: adminActor,
-action: "รับคืน (Admin)",
-date: today
-});
-showAlert('รับคืนหนังสือ "' + book.title + '" เรียบร้อยแล้ว', false);
-}
-
-safeWriteJson(STORAGE_KEY, db);
-render();
-}
-
-function render() {
-renderAdminInfo();
-
-const db = loadDb();
-const total = db.books.length;
-const available = db.books.filter(function (b) { return b.status === "available"; }).length;
-const borrowed = total - available;
-
-statTotal.textContent = String(total);
-statAvailable.textContent = String(available);
-statBorrowed.textContent = String(borrowed);
-
-const filtered = db.books.filter(function (book) {
-if (activeFilter === "available" && book.status !== "available") return false;
-if (activeFilter === "borrowed" && book.status !== "borrowed") return false;
-return true;
-});
-
-bookContainer.innerHTML = "";
-
-if (filtered.length === 0) {
-const emptyCard = createEl("div", "card");
-emptyCard.appendChild(createEl("p", "muted", "ไม่มีหนังสือในสถานะที่เลือก"));
-bookContainer.appendChild(emptyCard);
-return;
-}
-
-const groups = new Map();
-filtered.forEach(function (book) {
-if (!groups.has(book.series)) {
-groups.set(book.series, []);
-}
-groups.get(book.series).push(book);
-});
-
-groups.forEach(function (booksInSeries, seriesName) {
-const first = booksInSeries[0];
-const card = createEl("section", "story-card");
-
-const topRow = createEl("div", "row-between");
-const info = createEl("div");
-info.appendChild(createEl("h3", "story-title", seriesName));
-info.appendChild(
-createEl(
-"div",
-"muted",
-"ผู้แต่ง: " + first.author + " | หมวดหมู่: " + first.category + " (" + booksInSeries.length + " เล่ม)"
-)
-);
-topRow.appendChild(info);
-card.appendChild(topRow);
-
-const volumesBox = createEl("div", "volumes-box");
-
-booksInSeries.forEach(function (book) {
-const isAvailable = book.status === "available";
-const item = createEl("div", "volume-item");
-
-const coverClass =
-book.category === "เทคโนโลยีเว็บ"
-? "web"
-: book.category === "ฐานข้อมูล"
-? "database"
-: book.category === "การเขียนโปรแกรม"
-? "programming"
-: "system";
-
-const cover = createEl("div", "book-cover " + coverClass);
-cover.appendChild(createEl("div", "cover-label", book.category));
-cover.appendChild(createEl("div", "cover-mark", book.code.slice(-3)));
-
-const volumeContent = createEl("div", "volume-content");
-volumeContent.appendChild(createEl("div", "volume-name", book.title));
-volumeContent.appendChild(createEl("div", "muted", "รหัส: " + book.code));
-
-if (!isAvailable && book.borrowedBy) {
-volumeContent.appendChild(createEl("div", "borrower-tag", "ผู้ยืม: " + book.borrowedBy));
-}
-
-const volumeMain = createEl("div", "volume-main");
-volumeMain.appendChild(cover);
-volumeMain.appendChild(volumeContent);
-
-const volActions = createEl("div", "volume-actions");
-volActions.appendChild(
-createEl(
-"span",
-"badge " + (isAvailable ? "badge-available" : "badge-borrowed"),
-isAvailable ? "ว่าง" : "ถูกยืม"
-)
-);
-
-const statusBtn = createEl(
-"button",
-isAvailable ? "btn-primary" : "btn-success",
-isAvailable ? "บันทึกยืม" : "รับคืน"
-);
-statusBtn.type = "button";
-statusBtn.dataset.action = "toggle-status";
-statusBtn.dataset.code = book.code;
-
-volActions.appendChild(statusBtn);
-
-item.appendChild(volumeMain);
-item.appendChild(volActions);
-volumesBox.appendChild(item);
-});
-
-card.appendChild(volumesBox);
-bookContainer.appendChild(card);
-});
-}
-
-logoutBtn.addEventListener("click", function () {
-try {
-localStorage.removeItem(SESSION_KEY);
-} catch (err) {}
-window.location.href = "index.html";
-});
-
-filterButtons.forEach(function (btn) {
-btn.addEventListener("click", function () {
-activeFilter = btn.dataset.filter || "all";
-filterButtons.forEach(function (el) {
-el.classList.toggle("active", el === btn);
-});
-render();
-});
-});
-
-bookContainer.addEventListener("click", function (event) {
-const target = event.target.closest("button[data-action]");
-if (!target) return;
-if (target.dataset.action === "toggle-status") {
-toggleBookStatus(target.dataset.code);
-}
-});
-
-render();
+ if(profile.role!=='admin'){await supabase.auth.signOut();location.href='2.html';return;}
+ document.getElementById('adminAvatar').textContent=(profile.full_name||'AD').slice(0,2).toUpperCase();
+ document.getElementById('adminAccountName').textContent=profile.full_name||'ผู้ดูแลระบบ';
+ document.getElementById('adminAccountEmail').textContent='อีเมล: '+user.email;
+ document.getElementById('adminLoginTime').textContent='เข้าสู่ระบบเมื่อ: '+new Date().toLocaleString('th-TH');
+ await loadData();render();
 })();
   </script>
 </body>

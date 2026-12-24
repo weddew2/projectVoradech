@@ -164,6 +164,8 @@
       display: none !important;
     }
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
 </head>
 <body>
   <div class="app">
@@ -177,119 +179,44 @@
 
       <div class="card">
         <h2>การเข้าสู่ระบบของสมาชิก</h2>
-        <p class="muted">กรอกข้อมูลให้ครบทุกช่องและตั้งรหัสผ่านให้ตรงกันทั้งสองช่องเพื่อไปหน้าหลักสมาชิก</p>
+        <p class="muted">กรอกอีเมลและรหัสผ่านที่สมัครสมาชิกไว้เพื่อเข้าสู่ระบบ</p>
 
         <form id="loginForm" novalidate>
-          <label for="fullName">ชื่อ-นามสกุล</label>
-          <input type="text" id="fullName" value="สมชาย ใจดี" placeholder="เช่น สมชาย ใจดี" required />
 
           <label for="email">อีเมล</label>
           <input type="email" id="email" value="somchai@mail.com" placeholder="example@mail.com" required />
 
           <label for="password">รหัสผ่าน</label>
-          <input type="password" id="password" placeholder="ตั้งรหัสผ่าน (อย่างน้อย 4 ตัวอักษร)" minlength="4" required />
-
-          <label for="confirmPassword">ยืนยันรหัสผ่าน</label>
-          <input type="password" id="confirmPassword" placeholder="กรอกรหัสผ่านอีกครั้งให้ตรงกัน" minlength="4" required />
+          <input type="password" id="password" placeholder="กรอกรหัสผ่าน" minlength="4" required />
 
           <button type="submit" class="btn-primary">เข้าสู่ระบบ</button>
         </form>
 
         <a href="index.html" class="btn-link btn-outline">ย้อนกลับไปหน้าหลัก</a>
-
-        <p class="muted" style="margin-top:12px; margin-bottom:0;">
-          ข้อมูลทดสอบ: สมชาย ใจดี / somchai@mail.com (กรอกรหัสผ่านและยืนยันรหัสผ่านให้ตรงกันได้เลย)
-        </p>
       </div>
     </main>
   </div>
 
   <script>
-    (function () {
-      const STORAGE_KEY = "auto_library_db_v2";
-      const SESSION_KEY = "auto_library_session_v2";
-
-      function loadDB() {
-        try {
-          const saved = localStorage.getItem(STORAGE_KEY);
-          if (saved) return JSON.parse(saved);
-        } catch (e) {}
-        return {
-          members: [
-            { id: "M001", name: "สมชาย ใจดี", email: "somchai@mail.com", phone: "0812345678", password: "" },
-            { id: "M002", name: "สุดา รักการอ่าน", email: "suda@mail.com", phone: "0898765432", password: "" }
-          ],
-          books: [],
-          records: []
-        };
-      }
-
-      function saveDB(db) {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-        } catch (e) {}
-      }
-
-      function showAlert(message, isError) {
-        const box = document.getElementById("alertBox");
-        box.textContent = message;
-        box.className = "alert " + (isError ? "alert-err" : "alert-ok");
-      }
-
-      document.getElementById("loginForm").addEventListener("submit", function (event) {
-        event.preventDefault();
-        const name = document.getElementById("fullName").value.trim();
-        const email = document.getElementById("email").value.trim().toLowerCase();
-        const password = document.getElementById("password").value.trim();
-        const confirmPassword = document.getElementById("confirmPassword").value.trim();
-
-        if (!name || !email || !password || !confirmPassword) {
-          showAlert("กรุณากรอกข้อมูลให้ครบทุกช่องก่อนเข้าสู่ระบบ", true);
-          return;
-        }
-
-        if (!email.includes("@") || !email.includes(".")) {
-          showAlert("รูปแบบอีเมลไม่ถูกต้อง", true);
-          return;
-        }
-
-        if (password.length < 4) {
-          showAlert("รหัสผ่านต้องมีอย่างน้อย 4 ตัวอักษร", true);
-          return;
-        }
-
-        if (password !== confirmPassword) {
-          showAlert("รหัสผ่านและยืนยันรหัสผ่านไม่ตรงกัน", true);
-          return;
-        }
-
-        const db = loadDB();
-        if (!Array.isArray(db.members)) db.members = [];
-
-        let member = db.members.find(function (m) {
-          return m.email.toLowerCase() === email;
-        });
-
-        if (member) {
-          member.name = name;
-          member.password = password;
-        } else {
-          const nextNum = String(db.members.length + 1).padStart(3, "0");
-          member = { id: "M" + nextNum, name: name, email: email, phone: "-", password: password };
-          db.members.push(member);
-        }
-
-        saveDB(db);
-        try {
-          localStorage.setItem(SESSION_KEY, JSON.stringify({ role: "member", user: member }));
-        } catch (e) {}
-
-        showAlert("เข้าสู่ระบบสำเร็จ กำลังพาไปหน้า Mainpage...");
-        setTimeout(function () {
-          window.location.href = "Mainpage.html";
-        }, 500);
-      });
-    })();
+(async function () {
+  const supabase = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_PUBLISHABLE_KEY);
+  const form = document.getElementById('loginForm');
+  const alertBox = document.getElementById('alertBox');
+  function showAlert(message, error) { alertBox.textContent=message; alertBox.className='alert '+(error?'alert-err':'alert-ok'); }
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const email=document.getElementById('email').value.trim().toLowerCase();
+    const password=document.getElementById('password').value;
+    if(!email || !password) return showAlert('กรุณากรอกอีเมลและรหัสผ่าน', true);
+    const {data, error}=await supabase.auth.signInWithPassword({email,password});
+    if(error) return showAlert('เข้าสู่ระบบไม่สำเร็จ: '+error.message, true);
+    const {data:profile,error:profileError}=await supabase.from('profiles').select('full_name,role').eq('id',data.user.id).single();
+    if(profileError || !profile) { await supabase.auth.signOut(); return showAlert('ไม่พบข้อมูลโปรไฟล์ กรุณาติดต่อผู้ดูแลระบบ',true); }
+    if(profile.role==='admin') { await supabase.auth.signOut(); return showAlert('บัญชีนี้เป็นผู้ดูแลระบบ กรุณาใช้หน้าเข้าสู่ระบบผู้ดูแลระบบ',true); }
+    showAlert('เข้าสู่ระบบสำเร็จ กำลังไปหน้าหลักสมาชิก...');
+    setTimeout(()=>location.href='Mainpage.html',500);
+  });
+})();
   </script>
 </body>
 </html>
