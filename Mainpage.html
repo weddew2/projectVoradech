@@ -1,0 +1,509 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>หน้าจอหลัก - ระบบยืมคืนหนังสืออัตโนมัติ</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Thai", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #cbd5e1;
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 28px rgba(15, 23, 42, 0.18);
+    }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .header-sub {
+      font-size: 12px;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .btn-header {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 10px;
+      font-size: 12px;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    main {
+      padding: 14px;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 16px;
+    }
+
+    .desc {
+      margin: 0 0 10px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .stat-box.active {
+      background: #eff6ff;
+      border-color: var(--primary);
+    }
+
+    .stat-num {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .stat-num.ok {
+      color: var(--success);
+    }
+
+    .stat-num.busy {
+      color: var(--danger);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .story-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+
+    .row-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .story-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-available {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .badge-borrowed {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .volumes-box {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .volume-item {
+      padding: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .volume-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .volume-content {
+      min-width: 0;
+    }
+
+    .book-cover {
+      width: 54px;
+      min-width: 54px;
+      height: 72px;
+      border-radius: 4px 7px 7px 4px;
+      padding: 7px 5px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #fff;
+      overflow: hidden;
+      box-shadow: 2px 3px 5px rgba(15, 23, 42, 0.22);
+      border-left: 4px solid rgba(0, 0, 0, 0.22);
+      background: linear-gradient(145deg, #2563eb, #1e3a8a);
+    }
+
+    .book-cover.web {
+      background: linear-gradient(145deg, #0ea5e9, #1e40af);
+    }
+
+    .book-cover.database {
+      background: linear-gradient(145deg, #8b5cf6, #4c1d95);
+    }
+
+    .book-cover.programming {
+      background: linear-gradient(145deg, #0f766e, #064e3b);
+    }
+
+    .book-cover.system {
+      background: linear-gradient(145deg, #ea580c, #9a3412);
+    }
+
+    .cover-label {
+      font-size: 8px;
+      line-height: 1.15;
+      font-weight: 700;
+    }
+
+    .cover-mark {
+      font-size: 17px;
+      line-height: 1;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .volume-info {
+      min-width: 0;
+    }
+
+    .volume-name {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .volume-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .alert {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .alert-ok {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .alert-err {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .borrower-tag { font-size: 11px; color: #991b1b; background: #fef2f2; padding: 2px 6px; border-radius: 4px; display: inline-block; margin-top: 4px; font-weight: 600; }
+
+    button:disabled { background: #94a3b8; cursor: not-allowed; }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 380px) {
+      .volume-item {
+        align-items: flex-start;
+      }
+
+      .volume-actions {
+        flex-direction: column;
+      }
+
+      .volume-name {
+        font-size: 12px;
+      }
+    }
+
+    /* ===== ชั้นหนังสือแบบปก ===== */
+    .app { max-width: 960px; }
+    main { padding: 16px; }
+    .search { width: 100%; padding: 11px 14px; margin-bottom: 14px; border: 1px solid var(--border); border-radius: 999px; font-size: 14px; background: #fff; }
+    .story-card { background: none; border: 0; padding: 0; margin-bottom: 24px; }
+    .story-title { font-size: 16px; }
+    .volumes-box { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 18px 14px; margin-top: 12px; }
+    .volume-item { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 8px; padding: 10px; background: #fff; border-radius: 14px; box-shadow: 0 2px 8px rgba(15,23,42,.07); transition: transform .18s, box-shadow .18s; }
+    .volume-item:hover { transform: translateY(-4px); box-shadow: 0 10px 22px rgba(15,23,42,.14); }
+    .volume-main { flex-direction: column; align-items: stretch; flex: 0 0 auto; }
+    .book-cover { position: relative; width: 100%; min-width: 0; height: auto; aspect-ratio: 3 / 4; padding: 12px 11px 12px 15px; border-left: 0; border-radius: 4px 10px 10px 4px; box-shadow: 3px 5px 10px rgba(15,23,42,.28); }
+    .book-cover::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 8px; background: linear-gradient(90deg, rgba(0,0,0,.35), rgba(255,255,255,.22), rgba(0,0,0,.08)); }
+    .book-cover::after { content: ""; position: absolute; right: -28px; top: -28px; width: 90px; height: 90px; border-radius: 50%; border: 14px solid rgba(255,255,255,.12); }
+    .cover-label { font-size: 9px; opacity: .85; max-width: 75%; }
+    .cover-mark { font-size: 32px; text-align: center; text-shadow: 0 2px 6px rgba(0,0,0,.25); }
+    .cover-title { font-size: 12px; font-weight: 800; line-height: 1.4; border-top: 2px solid rgba(255,255,255,.55); padding-top: 6px; }
+    .cover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+    .volume-name { line-height: 1.4; }
+    .volume-actions { flex-direction: column; align-items: stretch; gap: 6px; margin-top: auto; text-align: center; }
+    .volume-actions button { padding: 9px; }
+    @media (max-width: 380px) { .volumes-box { grid-template-columns: repeat(2, 1fr); gap: 12px 10px; } }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+</head>
+
+<body>
+  <div class="app">
+
+    <header>
+      <div>
+        <h1>ระบบยืมคืนหนังสืออัตโนมัติ</h1>
+        <div class="header-sub" id="userStatusText">
+          ผู้ใช้งานทั่วไป (4 เรื่อง 20 เล่ม)
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a href="index.html" class="btn-header">หน้าหลัก</a>
+        <button type="button" id="logoutBtn" class="btn-header">
+          ออกจากระบบ
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <div id="alertBox" class="alert hidden"></div>
+
+      <div class="card">
+        <h2>หน้าจอหลักของโปรแกรม</h2>
+
+        <p class="desc">
+          แสดงทั้งหมด 4 เรื่อง เรื่องละ 5 เล่ม (รวม 20 เล่ม)
+          กดยืม-คืนรายเล่มได้ทันที
+        </p>
+
+        <div class="stats-grid">
+
+          <button type="button" class="stat-box active" data-filter="all">
+            <div class="stat-num" id="statTotal">20</div>
+            <div class="stat-label">หนังสือทั้งหมด</div>
+          </button>
+
+          <button type="button" class="stat-box" data-filter="available">
+            <div class="stat-num ok" id="statAvailable">18</div>
+            <div class="stat-label">หนังสือว่าง</div>
+          </button>
+
+          <button type="button" class="stat-box" data-filter="borrowed">
+            <div class="stat-num busy" id="statBorrowed">2</div>
+            <div class="stat-label">ถูกยืมแล้ว</div>
+          </button>
+
+        </div>
+      </div>
+
+      <input type="search" id="searchInput" class="search" placeholder="ค้นหาชื่อหนังสือ ผู้แต่ง หรือรหัส" aria-label="ค้นหาหนังสือ">
+      <div id="bookContainer"></div>
+    </main>
+  </div>
+
+  <script>
+(async function(){
+ const supabase=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY);
+ const alertBox=document.getElementById('alertBox'); const bookContainer=document.getElementById('bookContainer');
+ const logoutBtn=document.getElementById('logoutBtn'); const filterButtons=[...document.querySelectorAll('.stat-box')];
+ const statTotal=document.getElementById('statTotal'), statAvailable=document.getElementById('statAvailable'), statBorrowed=document.getElementById('statBorrowed');
+ let activeFilter='all', books=[], loans=[], profile=null, user=null;
+ function alertMsg(m,err){alertBox.textContent=m;alertBox.className='alert '+(err?'alert-err':'alert-ok');}
+ function el(tag,cls,txt){const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x;}
+ function esc(s){return String(s??'');}
+ async function init(){
+  const {data:{user:u},error}=await supabase.auth.getUser();
+  if(error||!u){location.href='index.html';return false;} user=u;
+  const {data:p,error:pe}=await supabase.from('profiles').select('*').eq('id',u.id).single();
+  if(pe||!p){alertMsg('ไม่พบโปรไฟล์ผู้ใช้ กรุณาติดต่อผู้ดูแลระบบ',true);return false;} profile=p;
+  return true;
+ }
+ async function loadData(){
+  const {data:b,error:be}=await supabase.from('books').select('*').order('id');
+  if(be){alertMsg('โหลดหนังสือไม่สำเร็จ: '+be.message,true);return;}
+  books=b||[];
+  let q=supabase.from('borrow_records').select('*').eq('status','borrowed');
+  if(profile.role!=='admin')q=q.eq('user_id',user.id);
+  const {data:l,error:le}=await q.order('created_at',{ascending:false});
+  if(le){alertMsg('โหลดรายการยืมไม่สำเร็จ: '+le.message,true);return;} loans=l||[];
+  let names={};
+  if(profile.role==='admin'&&loans.length){const ids=[...new Set(loans.map(x=>x.user_id))];const {data:ps}=await supabase.from('profiles').select('id,full_name').in('id',ids);(ps||[]).forEach(x=>names[x.id]=x.full_name);}
+  books=books.map(b=>{const loan=loans.find(x=>x.book_id===b.id);return {...b,code:b.code||('B'+String(b.id).padStart(3,'0')),series:b.series||b.category||'หนังสือทั่วไป',status:Number(b.available_copies)>0?'available':'borrowed',borrowId:loan?.id,borrowedBy:loan?(names[loan.user_id]|| (loan.user_id===user.id?profile.full_name:'มีผู้ยืม')):''};});
+ }
+ function render(){
+  const total=books.reduce((s,b)=>s+Number(b.total_copies||0),0), available=books.reduce((s,b)=>s+Number(b.available_copies||0),0);
+  statTotal.textContent=String(total);statAvailable.textContent=String(available);statBorrowed.textContent=String(total-available);
+  bookContainer.innerHTML='';
+  const term=document.getElementById('searchInput').value.trim().toLowerCase();
+  let filtered=books.filter(b=>[b.title,b.series,b.author,b.code].join(' ').toLowerCase().includes(term)).filter(b=>activeFilter==='all'||(activeFilter==='available'?Number(b.available_copies)>0:Number(b.available_copies)<Number(b.total_copies)));
+  if(!filtered.length){bookContainer.appendChild(el('div','card','ไม่พบหนังสือที่ตรงกับเงื่อนไข'));return;}
+  const groups=new Map();filtered.forEach(b=>{if(!groups.has(b.series))groups.set(b.series,[]);groups.get(b.series).push(b);});
+  groups.forEach((items,series)=>{
+   const first=items[0],card=el('section','story-card'),top=el('div','row-between'),info=el('div');
+   info.appendChild(el('h3','story-title',series));info.appendChild(el('div','muted','ผู้แต่ง: '+esc(first.author)+' | หมวดหมู่: '+esc(first.category)+' ('+items.length+' รายการ)'));top.appendChild(info);card.appendChild(top);
+   const volumes=el('div','volumes-box');
+   items.forEach(b=>{
+    const item=el('div','volume-item'),coverClass=b.category==='เทคโนโลยีเว็บ'?'web':b.category==='ฐานข้อมูล'?'database':b.category==='การเขียนโปรแกรม'?'programming':'system';
+    const cover=el('div','book-cover '+coverClass);
+    const mark={web:'</>',database:'DB',programming:'{ }',system:'⚙'}[coverClass];
+    cover.append(el('div','cover-label',b.category||'หนังสือ'),el('div','cover-mark',mark),el('div','cover-title',b.title.replace(/^เล่ม\s*\d+\s*:\s*/,'')));
+    if(b.image_url){const img=el('img','cover-img');img.alt=b.title;img.onerror=()=>img.remove();img.src=b.image_url;cover.appendChild(img);}
+    const content=el('div','volume-content');content.appendChild(el('div','volume-name',b.title));content.appendChild(el('div','muted','รหัส: '+b.code));
+    if(b.borrowedBy)content.appendChild(el('div','borrower-tag','ผู้ยืม: '+b.borrowedBy));
+    const main=el('div','volume-main');main.append(cover,content);const actions=el('div','volume-actions');
+    const canBorrow=Number(b.available_copies)>0;actions.appendChild(el('span','badge '+(canBorrow?'badge-available':'badge-borrowed'),canBorrow?'ว่าง ('+b.available_copies+')':'ถูกยืม'));
+    const btn=el('button',canBorrow?'btn-primary':'btn-success',canBorrow?'บันทึกยืม':(b.borrowId?'บันทึกคืน':'ถูกยืมแล้ว'));btn.type='button';btn.dataset.action='toggle';btn.dataset.bookId=b.id;if(b.borrowId)btn.dataset.borrowId=b.borrowId;if(!canBorrow&&!b.borrowId&&profile.role!=='admin')btn.disabled=true;
+    actions.appendChild(btn);item.append(main,actions);volumes.appendChild(item);
+   });card.appendChild(volumes);bookContainer.appendChild(card);
+  });
+ }
+ async function toggle(bookId,borrowId){
+  const b=books.find(x=>String(x.id)===String(bookId));if(!b)return;
+  let result;
+  if(Number(b.available_copies)>0){const due=new Date();due.setDate(due.getDate()+14);const dueDate=due.toISOString().slice(0,10);result=await supabase.rpc('borrow_book',{p_book_id:Number(bookId),p_due_date:dueDate,p_quantity:1});}
+  else if(borrowId){result=await supabase.rpc('return_book',{p_borrow_id:Number(borrowId),p_note:'คืนผ่านหน้าเว็บไซต์'});}
+  else {alertMsg('หนังสือเล่มนี้ถูกยืมโดยผู้ใช้อื่น',true);return;}
+  if(result.error){alertMsg('ทำรายการไม่สำเร็จ: '+result.error.message,true);return;}
+  alertMsg(Number(b.available_copies)>0?'บันทึกการยืมเรียบร้อยแล้ว กำหนดคืนใน 14 วัน':'บันทึกการคืนเรียบร้อยแล้ว',false);
+  await loadData();render();
+ }
+ document.getElementById('searchInput').addEventListener('input',render);
+ logoutBtn.addEventListener('click',async()=>{await supabase.auth.signOut();location.href='index.html';});
+ filterButtons.forEach(btn=>btn.addEventListener('click',()=>{activeFilter=btn.dataset.filter||'all';filterButtons.forEach(x=>x.classList.toggle('active',x===btn));render();}));
+ bookContainer.addEventListener('click',e=>{const btn=e.target.closest('button[data-action="toggle"]');if(btn)toggle(btn.dataset.bookId,btn.dataset.borrowId);});
+ if(!(await init()))return;
+
+ document.getElementById('userStatusText').textContent='ผู้ใช้: '+(profile.full_name||user.email);
+ await loadData();render();
+})();
+  </script>
+</body>
+</html>
